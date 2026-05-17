@@ -17,6 +17,19 @@ class AccountMove(models.Model):
     def _check_partner_bank_account(self):
         pass
 
+    def action_post(self):
+        res = super().action_post()
+        if len(self) == 1 and self.move_type == 'out_invoice':
+            partner = self.partner_id
+            is_simplified = partner.company_type == 'person' or not partner.vat
+            xml_id = (
+                'ss_Einvoice.action_report_simplified_tax_invoice'
+                if is_simplified else
+                'ss_Einvoice.action_report_tax_invoice'
+            )
+            return self.env.ref(xml_id).report_action(self)
+        return res
+
     # def action_invoice_tax_report(self, type):
     #     self.ensure_one()
     #     if type == 'tax_invoice':
