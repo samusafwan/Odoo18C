@@ -123,7 +123,7 @@ class AccountMove(models.Model):
             qr_code_str = base64.b64encode(str_to_encode).decode('UTF-8')
             return qr_code_str
 
-    def get_qr_code_image(self):
+    def get_qr_code_url(self):
         import io
         import qrcode
         qr_value = self.get_qr_code()
