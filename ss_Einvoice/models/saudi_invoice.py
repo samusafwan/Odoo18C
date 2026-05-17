@@ -126,7 +126,12 @@ class AccountMove(models.Model):
     def get_qr_code_url(self):
         import io
         import qrcode
-        qr_value = self.get_qr_code()
+        # Use Phase 2 QR from l10n_sa_edi if available
+        qr_value = (
+            self.l10n_sa_qr_code_str
+            if hasattr(self, 'l10n_sa_qr_code_str') and self.l10n_sa_qr_code_str
+            else self.get_qr_code()
+        )
         if not qr_value:
             return False
         qr = qrcode.QRCode(version=1, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=3, border=2)

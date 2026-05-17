@@ -25,7 +25,7 @@
     ],
     'assets': {
         'web.assets_common': [
-            'saudi_einvoice_knk/static/src/css/style.css',
+            'ss_Einvoice/static/src/css/style.css',
         ],
     },
     'images': ['static/description/banner.gif'],
