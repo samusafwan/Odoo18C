@@ -110,11 +110,19 @@ class AccountMove(models.Model):
             qr_code_str = base64.b64encode(str_to_encode).decode('UTF-8')
             return qr_code_str
 
-    def get_qr_code_url(self):
+    def get_qr_code_image(self):
+        import io
+        import qrcode
         qr_value = self.get_qr_code()
         if not qr_value:
             return False
-        return '/report/barcode/?barcode_type=QR&value=%s&width=110&height=110' % quote(qr_value)
+        qr = qrcode.QRCode(version=1, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=6, border=2)
+        qr.add_data(qr_value)
+        qr.make(fit=True)
+        img = qr.make_image(fill_color='black', back_color='white')
+        buf = io.BytesIO()
+        img.save(buf, format='PNG')
+        return 'data:image/png;base64,%s' % base64.b64encode(buf.getvalue()).decode('utf-8')
 
     # def action_send_and_print(self):
     #     template = self.env.ref(self._get_mail_template(), raise_if_not_found=False)

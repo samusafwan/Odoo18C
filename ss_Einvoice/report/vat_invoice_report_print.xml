@@ -106,9 +106,9 @@
                             <div class="col-2">
                                 <!-- <img t-att-src="'data:image/png;base64,%s' % to_text(doc.get_qr_code())" 
 				                    style="width: 120px;height:120px;" alt="Barcode"/> -->
-                                <img t-if="doc.get_qr_code_url()"
-									style="display:block;"
-									t-att-src="doc.get_qr_code_url()"/>
+                                <img t-if="doc.get_qr_code_image()"
+									style="display:block; width:110px; height:110px;"
+									t-att-src="doc.get_qr_code_image()"/>
                             </div>
                         </div>
                         <table style="border:1pt solid grey;width:100%;color:black; margin-top:0pt; color:black;" class="table-condensed">
