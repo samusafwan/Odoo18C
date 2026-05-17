@@ -2,6 +2,7 @@
 # © 2020 Kanak Infosystems LLP. (<https://www.kanakinfosystems.com>).
 
 import base64
+from urllib.parse import quote
 from num2words import num2words
 from odoo import api, fields, models, _
 # from odoo.tools.misc import get_lang
@@ -108,6 +109,12 @@ class AccountMove(models.Model):
             str_to_encode = seller_name_enc + company_vat_enc + timestamp_enc + invoice_total_enc + total_vat_enc
             qr_code_str = base64.b64encode(str_to_encode).decode('UTF-8')
             return qr_code_str
+
+    def get_qr_code_url(self):
+        qr_value = self.get_qr_code()
+        if not qr_value:
+            return False
+        return '/report/barcode/?barcode_type=QR&value=%s&width=110&height=110' % quote(qr_value)
 
     # def action_send_and_print(self):
     #     template = self.env.ref(self._get_mail_template(), raise_if_not_found=False)

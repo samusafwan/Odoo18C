@@ -42,9 +42,9 @@
 							<br/>
 						</div>
 						<div class="col-3" style="margin-top: -10pt; padding-left:25pt;">
-			                <img t-if="doc.get_qr_code()"
+			                <img t-if="doc.get_qr_code_url()"
 								style="display:block;"
-								t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', doc.get_qr_code(), 120, 120)"/>
+								t-att-src="doc.get_qr_code_url()"/>
 			            </div>
 			        </div>
 
