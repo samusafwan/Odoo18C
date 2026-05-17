@@ -18,16 +18,18 @@ class AccountMove(models.Model):
         pass
 
     def action_post(self):
+        # Capture draft invoices before super() so ZATCA's internal re-posting doesn't trigger this
+        to_print = self.filtered(lambda m: m.state == 'draft' and m.move_type == 'out_invoice')
         res = super().action_post()
-        if len(self) == 1 and self.move_type == 'out_invoice':
-            partner = self.partner_id
+        if len(to_print) == 1:
+            partner = to_print.partner_id
             is_simplified = partner.company_type == 'person' or not partner.vat
             xml_id = (
                 'ss_Einvoice.action_report_simplified_tax_invoice'
                 if is_simplified else
                 'ss_Einvoice.action_report_tax_invoice'
             )
-            return self.env.ref(xml_id).report_action(self)
+            return self.env.ref(xml_id).report_action(to_print)
         return res
 
     # def action_invoice_tax_report(self, type):
