@@ -128,12 +128,21 @@ class AccountMove(models.Model):
     def get_qr_code_url(self):
         import io
         import qrcode
-        # Use Phase 2 QR from l10n_sa_edi if available
-        qr_value = (
-            self.l10n_sa_qr_code_str
-            if hasattr(self, 'l10n_sa_qr_code_str') and self.l10n_sa_qr_code_str
-            else self.get_qr_code()
+        # Try Phase 2 QR from various ZATCA module field names
+        _ZATCA_QR_FIELDS = (
+            'l10n_sa_qr_code_str',   # Odoo official l10n_sa / l10n_sa_edi
+            'zatca_qr_code',          # common third-party
+            'l10n_sa_edi_qr',
+            'qr_code_str',
         )
+        phase2_qr = None
+        for fname in _ZATCA_QR_FIELDS:
+            if fname in self._fields:
+                val = self[fname]
+                if val:
+                    phase2_qr = val
+                    break
+        qr_value = phase2_qr or self.get_qr_code()
         if not qr_value:
             return False
         qr = qrcode.QRCode(version=1, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=3, border=2)
