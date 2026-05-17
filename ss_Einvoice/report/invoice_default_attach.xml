@@ -43,7 +43,7 @@
                 </p>
             </div>
             </field>
-            <field name="report_template_ids" eval="[(4, ref('saudi_einvoice_knk.action_report_simplified_tax_invoice'))]"/>
+            <field name="report_template_ids" eval="[(4, ref('ss_Einvoice.action_report_simplified_tax_invoice'))]"/>
             <field name="subject">Invoice_Simplified_{{(object.name or '').replace('/','_')}}{{object.state == 'draft' and '_draft' or ''}}</field>
             <field name="lang">{{object.partner_id.lang}}</field>
             <field name="auto_delete" eval="True"/>
@@ -92,7 +92,7 @@
                 </p>
             </div>
             </field>
-            <field name="report_template_ids" eval="[(4, ref('saudi_einvoice_knk.action_report_tax_invoice'))]"/>
+            <field name="report_template_ids" eval="[(4, ref('ss_Einvoice.action_report_tax_invoice'))]"/>
             <!-- <field name="report_template_ids" eval="[(4, ref('saudi_einvoice_knk.report_tax_invoice'))]"/> -->
             <field name="subject">Invoice_Tax_{{(object.name or '').replace('/','_')}}{{object.state == 'draft' and '_draft' or ''}}</field>
             <field name="lang">{{object.partner_id.lang}}</field>

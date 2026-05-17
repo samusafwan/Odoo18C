@@ -20,8 +20,8 @@
             <field name="name">Saudi VAT Invoice</field>
             <field name="model">account.move</field>
             <field name="report_type">qweb-pdf</field>
-            <field name="report_name">saudi_einvoice_knk.report_tax_invoice</field>
-            <field name="report_file">saudi_einvoice_knk.report_tax_invoice</field>
+            <field name="report_name">ss_Einvoice.report_tax_invoice</field>
+            <field name="report_file">ss_Einvoice.report_tax_invoice</field>
             <field name="attachment"/>
             <field name="print_report_name">'VAT Invoice -%s' %(object.partner_id.name)</field>
             <field name="binding_model_id" ref="account.model_account_move"/>
@@ -48,8 +48,8 @@
             <field name="name">Simplified VAT Invoice</field>
             <field name="model">account.move</field>
             <field name="report_type">qweb-pdf</field>
-            <field name="report_name">saudi_einvoice_knk.report_simplified_tax_invoice</field>
-            <field name="report_file">saudi_einvoice_knk.report_simplified_tax_invoice</field>
+            <field name="report_name">ss_Einvoice.report_simplified_tax_invoice</field>
+            <field name="report_file">ss_Einvoice.report_simplified_tax_invoice</field>
             <field name="attachment"/>
             <field name="print_report_name">'Simplified Tax Invoice - %s' % (object.partner_id.name)</field>
             <field name="binding_model_id" ref="account.model_account_move"/>

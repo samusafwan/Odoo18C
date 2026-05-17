@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 	<template id="report_simplified_tax_invoice_document">
-		<t t-call="saudi_einvoice_knk.external_layout_seti">
+		<t t-call="ss_Einvoice.external_layout_seti">
 			<t t-foreach="doc" t-as="o">
 				<div class="page" style="padding-top:40px;margin-top:-28pt;" >
 					<link rel="stylesheet" href="/saudi_einvoice_knk/static/src/css/style.css"/>
@@ -108,7 +108,7 @@
 	<template id="report_simplified_tax_invoice">
 	    <t t-call="web.html_container">
 	        <t t-foreach="docs" t-as="doc">
-	            <t t-call="saudi_einvoice_knk.report_simplified_tax_invoice_document" t-lang="lang"/>
+	            <t t-call="ss_Einvoice.report_simplified_tax_invoice_document" t-lang="lang"/>
 	        </t>
 	    </t>
 	</template>

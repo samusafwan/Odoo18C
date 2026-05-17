@@ -184,7 +184,7 @@ class AccountMoveSend(models.AbstractModel):
                     # if attachment_id:
                     #     if wizard.mail_template_id.attachment_ids:
                     #         wizard.mail_template_id.attachment_ids.unlink()
-                    result, format = self.env["ir.actions.report"].sudo()._render_qweb_pdf("saudi_einvoice_knk.action_report_tax_invoice", res_ids=wizard.move_ids.ids)
+                    result, format = self.env["ir.actions.report"].sudo()._render_qweb_pdf("ss_Einvoice.action_report_tax_invoice", res_ids=wizard.move_ids.ids)
                     data_record = base64.b64encode(result)
                     ir_values = {
                         # 'name': 'Saudi VAT Invoice',
@@ -210,7 +210,7 @@ class AccountMoveSend(models.AbstractModel):
                     # if attachment_id:
                     #     if wizard.mail_template_id.attachment_ids:
                     #         wizard.mail_template_id.attachment_ids.unlink()
-                    new_result, format = self.env["ir.actions.report"].sudo()._render_qweb_pdf("saudi_einvoice_knk.action_report_simplified_tax_invoice", res_ids=wizard.move_ids.ids)
+                    new_result, format = self.env["ir.actions.report"].sudo()._render_qweb_pdf("ss_Einvoice.action_report_simplified_tax_invoice", res_ids=wizard.move_ids.ids)
                     data_record = base64.b64encode(new_result)
                     ir_values = {
                         # 'name': 'Saudi Simplified VAT Invoice',
