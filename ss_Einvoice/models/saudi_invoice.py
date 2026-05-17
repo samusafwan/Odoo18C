@@ -13,6 +13,9 @@ class AccountMove(models.Model):
 
     invoice_date_supply = fields.Datetime('Date Of Supply')
 
+    def _check_partner_bank_account(self):
+        pass
+
     # def action_invoice_tax_report(self, type):
     #     self.ensure_one()
     #     if type == 'tax_invoice':
