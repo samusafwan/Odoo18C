@@ -1,13 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="report_invoice_document_sa_zatca_custom" inherit_id="account.report_invoice_document">
-        <xpath expr="//div[@class='page mb-4']" position="replace">
+
+    <template id="report_invoice_document_sa_zatca_custom"
+              inherit_id="account.report_invoice_document">
+
+        <xpath expr="//div[contains(@class, 'page')]" position="replace">
+
             <div class="page">
-                <h1 style="color:#0f766e;">CUSTOM ZATCA INVOICE</h1>
-                <h3><span t-field="o.name"/></h3>
-                <p>Customer: <span t-field="o.partner_id.name"/></p>
-                <p>Total: <span t-field="o.amount_total"/></p>
+
+                <h1 style="font-size:40px; color:red;">
+                    CUSTOM ZATCA INVOICE WORKING
+                </h1>
+
+                <br/>
+
+                <h2>
+                    Invoice:
+                    <span t-field="o.name"/>
+                </h2>
+
+                <h3>
+                    Customer:
+                    <span t-field="o.partner_id.name"/>
+                </h3>
+
+                <h3>
+                    Total:
+                    <span t-field="o.amount_total"/>
+                </h3>
+
             </div>
+
         </xpath>
+
     </template>
+
 </odoo>
