@@ -30,11 +30,6 @@ Features:
         "views/account_move_views.xml",
         "views/report_invoice.xml",
     ],
-    "assets": {
-        "web.report_assets_common": [
-            "ss_zatca_invoice_report/static/src/css/zatca_invoice.css",
-        ],
-    },
     "installable": True,
     "application": False,
     "auto_install": False,
