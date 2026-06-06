@@ -8,6 +8,12 @@
                 .o_sa_zatca_invoice {
                     direction: ltr;
                 }
+                .header,
+                .footer,
+                header,
+                footer {
+                    display: none !important;
+                }
                 .rtl {
                     direction: rtl;
                     text-align: right;
@@ -65,7 +71,7 @@
 
                 <div class="col-6 text-center">
                     <div class="invoice-title">Tax Invoice</div>
-                    <div class="invoice-title rtl">فاتورة ضريبية</div>
+                    <div class="invoice-title rtl">&#x641;&#x627;&#x62A;&#x648;&#x631;&#x629; &#x636;&#x631;&#x64A;&#x628;&#x64A;&#x629;</div>
                     <div class="mt-2">
                         <strong t-field="o.company_id.name"/>
                         <br/>
@@ -87,47 +93,47 @@
                     <div class="info-box">
                         <h5 class="sa-green mb-3">
                             Seller Details
-                            <span class="rtl float-right">بيانات البائع</span>
+                            <span class="rtl float-right">&#x628;&#x64A;&#x627;&#x646;&#x627;&#x62A; &#x627;&#x644;&#x628;&#x627;&#x626;&#x639;</span>
                         </h5>
 
                         <p><span class="label-en">Company:</span>
                             <span t-field="o.company_id.name"/>
-                            <span class="rtl float-right label-ar">الشركة</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x634;&#x631;&#x643;&#x629;</span>
                         </p>
 
                         <p><span class="label-en">Address:</span>
                             <span t-field="o.company_id.partner_id.contact_address"/>
-                            <span class="rtl float-right label-ar">العنوان</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x639;&#x646;&#x648;&#x627;&#x646;</span>
                         </p>
 
                         <p t-if="o.company_id.vat">
                             <span class="label-en">VAT:</span>
                             <span t-field="o.company_id.vat"/>
-                            <span class="rtl float-right label-ar">الرقم الضريبي</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x631;&#x642;&#x645; &#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x64A;</span>
                         </p>
 
                         <p t-if="o.company_id.company_registry">
                             <span class="label-en">CR:</span>
                             <span t-field="o.company_id.company_registry"/>
-                            <span class="rtl float-right label-ar">السجل التجاري</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x633;&#x62C;&#x644; &#x627;&#x644;&#x62A;&#x62C;&#x627;&#x631;&#x64A;</span>
                         </p>
 
                         <p t-if="o.company_id.phone">
                             <span class="label-en">Phone:</span>
                             <span t-field="o.company_id.phone"/>
-                            <span class="rtl float-right label-ar">الهاتف</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x647;&#x627;&#x62A;&#x641;</span>
                         </p>
 
                         <p t-if="o.company_id.email">
                             <span class="label-en">Email:</span>
                             <span t-field="o.company_id.email"/>
-                            <span class="rtl float-right label-ar">البريد الإلكتروني</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x628;&#x631;&#x64A;&#x62F; &#x627;&#x644;&#x625;&#x644;&#x643;&#x62A;&#x631;&#x648;&#x646;&#x64A;</span>
                         </p>
 
                         <p t-if="o.company_id.website">
                             <span class="label-en">Website:</span>
                             <span t-field="o.company_id.website"/>
-                            <span class="rtl float-right label-ar">الموقع الإلكتروني</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x645;&#x648;&#x642;&#x639; &#x627;&#x644;&#x625;&#x644;&#x643;&#x62A;&#x631;&#x648;&#x646;&#x64A;</span>
                         </p>
                     </div>
                 </div>
@@ -136,35 +142,35 @@
                     <div class="info-box">
                         <h5 class="sa-green mb-3">
                             Buyer Details
-                            <span class="rtl float-right">بيانات العميل</span>
+                            <span class="rtl float-right">&#x628;&#x64A;&#x627;&#x646;&#x627;&#x62A; &#x627;&#x644;&#x639;&#x645;&#x64A;&#x644;</span>
                         </h5>
 
                         <p><span class="label-en">Customer:</span>
                             <span t-field="o.partner_id.name"/>
-                            <span class="rtl float-right label-ar">العميل</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x639;&#x645;&#x64A;&#x644;</span>
                         </p>
 
                         <p t-if="o.partner_id.vat">
                             <span class="label-en">VAT:</span>
                             <span t-field="o.partner_id.vat"/>
-                            <span class="rtl float-right label-ar">الرقم الضريبي</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x631;&#x642;&#x645; &#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x64A;</span>
                         </p>
 
                         <p><span class="label-en">Address:</span>
                             <span t-field="o.partner_id.contact_address"/>
-                            <span class="rtl float-right label-ar">العنوان</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x639;&#x646;&#x648;&#x627;&#x646;</span>
                         </p>
 
                         <p t-if="o.partner_id.phone">
                             <span class="label-en">Phone:</span>
                             <span t-field="o.partner_id.phone"/>
-                            <span class="rtl float-right label-ar">الهاتف</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x647;&#x627;&#x62A;&#x641;</span>
                         </p>
 
                         <p t-if="o.partner_id.email">
                             <span class="label-en">Email:</span>
                             <span t-field="o.partner_id.email"/>
-                            <span class="rtl float-right label-ar">البريد الإلكتروني</span>
+                            <span class="rtl float-right label-ar">&#x627;&#x644;&#x628;&#x631;&#x64A;&#x62F; &#x627;&#x644;&#x625;&#x644;&#x643;&#x62A;&#x631;&#x648;&#x646;&#x64A;</span>
                         </p>
                     </div>
                 </div>
@@ -173,46 +179,46 @@
             <div class="info-box">
                 <h5 class="sa-green mb-3">
                     Invoice Information
-                    <span class="rtl float-right">معلومات الفاتورة</span>
+                    <span class="rtl float-right">&#x645;&#x639;&#x644;&#x648;&#x645;&#x627;&#x62A; &#x627;&#x644;&#x641;&#x627;&#x62A;&#x648;&#x631;&#x629;</span>
                 </h5>
 
                 <div class="row">
                     <div class="col-4">
-                        <strong>Invoice No / رقم الفاتورة:</strong>
+                        <strong>Invoice No / &#x631;&#x642;&#x645; &#x627;&#x644;&#x641;&#x627;&#x62A;&#x648;&#x631;&#x629;:</strong>
                         <span t-field="o.name"/>
                     </div>
                     <div class="col-4">
-                        <strong>Date / التاريخ:</strong>
+                        <strong>Date / &#x627;&#x644;&#x62A;&#x627;&#x631;&#x64A;&#x62E;:</strong>
                         <span t-field="o.invoice_date"/>
                     </div>
                     <div class="col-4">
-                        <strong>Due Date / تاريخ الاستحقاق:</strong>
+                        <strong>Due Date / &#x62A;&#x627;&#x631;&#x64A;&#x62E; &#x627;&#x644;&#x627;&#x633;&#x62A;&#x62D;&#x642;&#x627;&#x642;:</strong>
                         <span t-field="o.invoice_date_due"/>
                     </div>
 
                     <div class="col-4 mt-2">
-                        <strong>Time / الوقت:</strong>
+                        <strong>Time / &#x627;&#x644;&#x648;&#x642;&#x62A;:</strong>
                         <span t-field="o.create_date" t-options='{"widget": "datetime"}'/>
                     </div>
                     <div class="col-4 mt-2">
-                        <strong>Currency / العملة:</strong>
+                        <strong>Currency / &#x627;&#x644;&#x639;&#x645;&#x644;&#x629;:</strong>
                         <span t-field="o.currency_id.name"/>
                     </div>
                     <div class="col-4 mt-2">
-                        <strong>Type / النوع:</strong>
+                        <strong>Type / &#x627;&#x644;&#x646;&#x648;&#x639;:</strong>
                         <span t-field="o.move_type"/>
                     </div>
 
                     <div class="col-4 mt-2" t-if="o.invoice_payment_term_id">
-                        <strong>Payment Terms / شروط الدفع:</strong>
+                        <strong>Payment Terms / &#x634;&#x631;&#x648;&#x637; &#x627;&#x644;&#x62F;&#x641;&#x639;:</strong>
                         <span t-field="o.invoice_payment_term_id.name"/>
                     </div>
                     <div class="col-4 mt-2" t-if="o.invoice_user_id">
-                        <strong>Salesperson / البائع:</strong>
+                        <strong>Salesperson / &#x627;&#x644;&#x628;&#x627;&#x626;&#x639;:</strong>
                         <span t-field="o.invoice_user_id.name"/>
                     </div>
                     <div class="col-4 mt-2" t-if="o.ref">
-                        <strong>Reference / المرجع:</strong>
+                        <strong>Reference / &#x627;&#x644;&#x645;&#x631;&#x62C;&#x639;:</strong>
                         <span t-field="o.ref"/>
                     </div>
                 </div>
@@ -221,16 +227,16 @@
             <table class="table table-sm table-bordered mt-3">
                 <thead>
                     <tr>
-                        <th>Product<br/><span class="rtl">المنتج</span></th>
-                        <th>Description<br/><span class="rtl">الوصف</span></th>
-                        <th>Qty<br/><span class="rtl">الكمية</span></th>
-                        <th>UOM<br/><span class="rtl">الوحدة</span></th>
-                        <th>Unit Price<br/><span class="rtl">سعر الوحدة</span></th>
-                        <th>Disc.%<br/><span class="rtl">الخصم</span></th>
-                        <th>Tax<br/><span class="rtl">الضريبة</span></th>
-                        <th>VAT %<br/><span class="rtl">نسبة الضريبة</span></th>
-                        <th>Subtotal<br/><span class="rtl">غير شامل الضريبة</span></th>
-                        <th>Total<br/><span class="rtl">الإجمالي</span></th>
+                        <th>Product<br/><span class="rtl">&#x627;&#x644;&#x645;&#x646;&#x62A;&#x62C;</span></th>
+                        <th>Description<br/><span class="rtl">&#x627;&#x644;&#x648;&#x635;&#x641;</span></th>
+                        <th>Qty<br/><span class="rtl">&#x627;&#x644;&#x643;&#x645;&#x64A;&#x629;</span></th>
+                        <th>UOM<br/><span class="rtl">&#x627;&#x644;&#x648;&#x62D;&#x62F;&#x629;</span></th>
+                        <th>Unit Price<br/><span class="rtl">&#x633;&#x639;&#x631; &#x627;&#x644;&#x648;&#x62D;&#x62F;&#x629;</span></th>
+                        <th>Disc.%<br/><span class="rtl">&#x627;&#x644;&#x62E;&#x635;&#x645;</span></th>
+                        <th>Tax<br/><span class="rtl">&#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x629;</span></th>
+                        <th>VAT %<br/><span class="rtl">&#x646;&#x633;&#x628;&#x629; &#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x629;</span></th>
+                        <th>Subtotal<br/><span class="rtl">&#x63A;&#x64A;&#x631; &#x634;&#x627;&#x645;&#x644; &#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x629;</span></th>
+                        <th>Total<br/><span class="rtl">&#x627;&#x644;&#x625;&#x62C;&#x645;&#x627;&#x644;&#x64A;</span></th>
                     </tr>
                 </thead>
 
@@ -278,7 +284,7 @@
             <div class="row mt-4">
                 <div class="col-6">
                     <div class="info-box" t-if="o.narration or o.invoice_payment_term_id.note">
-                        <h5 class="sa-green">Notes / ملاحظات</h5>
+                        <h5 class="sa-green">Notes / &#x645;&#x644;&#x627;&#x62D;&#x638;&#x627;&#x62A;</h5>
                         <div t-if="o.narration" t-field="o.narration"/>
                         <hr t-if="o.narration and o.invoice_payment_term_id.note"/>
                         <div t-if="o.invoice_payment_term_id.note"
@@ -289,28 +295,28 @@
                 <div class="col-6">
                     <table class="table table-sm table-bordered">
                         <tr>
-                            <td>Untaxed Amount <span class="rtl float-right">المبلغ غير شامل الضريبة</span></td>
+                            <td>Untaxed Amount <span class="rtl float-right">&#x627;&#x644;&#x645;&#x628;&#x644;&#x63A; &#x63A;&#x64A;&#x631; &#x634;&#x627;&#x645;&#x644; &#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x629;</span></td>
                             <td class="text-right">
                                 <span t-field="o.amount_untaxed"
                                       t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                             </td>
                         </tr>
                         <tr>
-                            <td>VAT Amount <span class="rtl float-right">ضريبة القيمة المضافة</span></td>
+                            <td>VAT Amount <span class="rtl float-right">&#x636;&#x631;&#x64A;&#x628;&#x629; &#x627;&#x644;&#x642;&#x64A;&#x645;&#x629; &#x627;&#x644;&#x645;&#x636;&#x627;&#x641;&#x629;</span></td>
                             <td class="text-right">
                                 <span t-field="o.amount_tax"
                                       t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                             </td>
                         </tr>
                         <tr class="total-row">
-                            <td>Total Amount <span class="rtl float-right">الإجمالي شامل الضريبة</span></td>
+                            <td>Total Amount <span class="rtl float-right">&#x627;&#x644;&#x625;&#x62C;&#x645;&#x627;&#x644;&#x64A; &#x634;&#x627;&#x645;&#x644; &#x627;&#x644;&#x636;&#x631;&#x64A;&#x628;&#x629;</span></td>
                             <td class="text-right">
                                 <span t-field="o.amount_total"
                                       t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                             </td>
                         </tr>
                         <tr>
-                            <td>Residual Amount <span class="rtl float-right">المبلغ المتبقي</span></td>
+                            <td>Residual Amount <span class="rtl float-right">&#x627;&#x644;&#x645;&#x628;&#x644;&#x63A; &#x627;&#x644;&#x645;&#x62A;&#x628;&#x642;&#x64A;</span></td>
                             <td class="text-right">
                                 <span t-field="o.amount_residual"
                                       t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
@@ -324,7 +330,7 @@
                  style="border-top:2px solid #0f6b4f;">
                 <strong>Thank you for your business</strong>
                 <br/>
-                <span class="rtl">شكراً لتعاملكم معنا</span>
+                <span class="rtl">&#x634;&#x643;&#x631;&#x627;&#x64B; &#x644;&#x62A;&#x639;&#x627;&#x645;&#x644;&#x643;&#x645; &#x645;&#x639;&#x646;&#x627;</span>
             </div>
 
         </div>
