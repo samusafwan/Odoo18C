@@ -1,0 +1,71 @@
+.o_sa_zatca_invoice {
+    direction: ltr;
+    font-family: Arial, 'DejaVu Sans', sans-serif;
+    font-size: 13px;
+    color: #1f2937;
+}
+
+.o_sa_zatca_invoice .rtl {
+    direction: rtl;
+    text-align: right;
+    unicode-bidi: isolate;
+    font-family: Arial, 'DejaVu Sans', sans-serif;
+}
+
+.o_sa_zatca_invoice .sa-green {
+    color: #0f6b4f;
+}
+
+.o_sa_zatca_invoice .sa-bg {
+    background-color: #0f6b4f;
+    color: #ffffff;
+}
+
+.o_sa_zatca_invoice .info-box {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+}
+
+.o_sa_zatca_invoice .label-en,
+.o_sa_zatca_invoice .label-ar {
+    font-weight: 600;
+}
+
+.o_sa_zatca_invoice .label-ar {
+    color: #0f6b4f;
+}
+
+.o_sa_zatca_invoice .table th {
+    background-color: #0f6b4f !important;
+    color: #ffffff !important;
+    vertical-align: middle !important;
+    text-align: center;
+}
+
+.o_sa_zatca_invoice .table td {
+    vertical-align: middle !important;
+}
+
+.o_sa_zatca_invoice .total-row {
+    font-weight: 700;
+    background-color: #ecfdf5;
+}
+
+.o_sa_zatca_invoice .invoice-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f6b4f;
+    line-height: 1.25;
+}
+
+.o_sa_zatca_invoice .footer-line {
+    border-top: 2px solid #0f6b4f;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
