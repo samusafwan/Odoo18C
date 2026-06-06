@@ -3,21 +3,25 @@
 <odoo>
 
 ```
-<template id="report_invoice_document_custom"
+<template id="report_invoice_document_sa_zatca_custom"
           inherit_id="account.report_invoice_document">
 
-    <xpath expr="//div[hasclass('page')][1]" position="replace">
+    <xpath expr="//div[@class='page mb-4']"
+           position="replace">
 
         <div class="page"
-             style="font-family: Arial, sans-serif; padding: 20px;">
+             style="font-family: Arial, sans-serif;
+                    padding: 20px;">
 
             <!-- HEADER -->
             <div class="row mb-4">
 
                 <div class="col-6">
+
                     <img t-if="o.company_id.logo"
                          t-att-src="image_data_uri(o.company_id.logo)"
                          style="max-height:90px;"/>
+
                 </div>
 
                 <div class="col-6 text-end">
@@ -36,7 +40,7 @@
             </div>
 
 
-            <!-- COMPANY -->
+            <!-- COMPANY + CUSTOMER -->
             <div class="row mb-4">
 
                 <div class="col-6">
@@ -64,12 +68,16 @@
                             <span t-field="o.company_id.phone"/>
                         </p>
 
+                        <p>
+                            <strong>Email:</strong>
+                            <span t-field="o.company_id.email"/>
+                        </p>
+
                     </div>
 
                 </div>
 
 
-                <!-- CUSTOMER -->
                 <div class="col-6">
 
                     <div style="border:1px solid #ddd;
@@ -111,18 +119,27 @@
                 <div class="row">
 
                     <div class="col-4">
+
                         <strong>Invoice No:</strong>
+
                         <span t-field="o.name"/>
+
                     </div>
 
                     <div class="col-4">
+
                         <strong>Date:</strong>
+
                         <span t-field="o.invoice_date"/>
+
                     </div>
 
                     <div class="col-4">
+
                         <strong>Due Date:</strong>
+
                         <span t-field="o.invoice_date_due"/>
+
                     </div>
 
                 </div>
@@ -135,7 +152,8 @@
                  t-if="o.state == 'posted' and o.l10n_sa_qr_code_str">
 
                 <img t-att-src="'/report/barcode/QR/%s?width=180&amp;height=180' % o.l10n_sa_qr_code_str"
-                     style="width:120px;height:120px;"/>
+                     style="width:120px;
+                            height:120px;"/>
 
             </div>
 
@@ -143,15 +161,21 @@
             <!-- LINES -->
             <table class="table table-bordered">
 
-                <thead style="background:#0f766e; color:white;">
+                <thead style="background:#0f766e;
+                              color:white;">
 
                     <tr>
 
                         <th>Product</th>
+
                         <th>Description</th>
+
                         <th>Qty</th>
+
                         <th>Unit Price</th>
+
                         <th>VAT %</th>
+
                         <th>Total</th>
 
                     </tr>
@@ -160,32 +184,45 @@
 
                 <tbody>
 
-                    <t t-foreach="o.invoice_line_ids" t-as="line">
+                    <t t-foreach="o.invoice_line_ids"
+                       t-as="line">
 
                         <tr t-if="not line.display_type">
 
                             <td>
+
                                 <span t-field="line.product_id.name"/>
+
                             </td>
 
                             <td>
+
                                 <span t-field="line.name"/>
+
                             </td>
 
                             <td>
+
                                 <span t-field="line.quantity"/>
+
                             </td>
 
                             <td>
+
                                 <span t-field="line.price_unit"/>
+
                             </td>
 
                             <td>
+
                                 <span t-esc="', '.join([str(t.amount) + '%' for t in line.tax_ids])"/>
+
                             </td>
 
                             <td>
+
                                 <span t-field="line.price_total"/>
+
                             </td>
 
                         </tr>
@@ -213,7 +250,9 @@
                             </td>
 
                             <td>
+
                                 <span t-field="o.amount_untaxed"/>
+
                             </td>
 
                         </tr>
@@ -225,7 +264,9 @@
                             </td>
 
                             <td>
+
                                 <span t-field="o.amount_tax"/>
+
                             </td>
 
                         </tr>
@@ -238,7 +279,9 @@
                             </td>
 
                             <td>
+
                                 <span t-field="o.amount_total"/>
+
                             </td>
 
                         </tr>
