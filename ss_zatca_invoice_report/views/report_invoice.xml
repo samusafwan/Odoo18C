@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="report_invoice_document_sa_zatca_custom" inherit_id="account.report_invoice">
+    <template id="report_invoice_document_sa_zatca_custom" inherit_id="account.report_invoice_document">
         <xpath expr="//div[contains(@class, 'page')]" position="replace">
             <div class="page o_sa_zatca_invoice">
 
