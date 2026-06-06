@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="report_invoice_document_sa_zatca_custom">
+    <template id="report_invoice_document_sa_zatca_custom_body">
         <div class="page o_sa_zatca_invoice">
                 <t t-set="company" t-value="o.company_id or res_company"/>
                 <t t-set="partner" t-value="o.partner_id.commercial_partner_id or o.partner_id"/>
@@ -291,11 +291,11 @@
         </div>
     </template>
 
-    <template id="report_invoice_document_sa_zatca_custom_hook"
+    <template id="report_invoice_document_sa_zatca_custom"
               inherit_id="l10n_gcc_invoice.report_invoice">
         <xpath expr="//t[@t-call='l10n_gcc_invoice.arabic_english_invoice']" position="replace">
             <t t-elif="o._get_name_invoice_report() == 'l10n_gcc_invoice.arabic_english_invoice'"
-               t-call="ss_zatca_invoice_report.report_invoice_document_sa_zatca_custom"
+               t-call="ss_zatca_invoice_report.report_invoice_document_sa_zatca_custom_body"
                t-lang="lang"/>
         </xpath>
     </template>
