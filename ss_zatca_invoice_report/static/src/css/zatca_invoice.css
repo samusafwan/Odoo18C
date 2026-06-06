@@ -5,11 +5,21 @@
     color: #1f2937;
 }
 
+.o_sa_zatca_invoice .sa-header {
+    border-bottom: 3px solid #0f6b4f;
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+}
+
 .o_sa_zatca_invoice .rtl {
     direction: rtl;
     text-align: right;
     unicode-bidi: isolate;
     font-family: Arial, 'DejaVu Sans', sans-serif;
+}
+
+.o_sa_zatca_invoice .sa-card {
+    background-color: #ffffff;
 }
 
 .o_sa_zatca_invoice .sa-green {
@@ -29,24 +39,111 @@
     page-break-inside: avoid;
 }
 
+.o_sa_zatca_invoice .sa-block-body address {
+    margin-bottom: 10px;
+}
+
 .o_sa_zatca_invoice .label-en,
 .o_sa_zatca_invoice .label-ar {
     font-weight: 600;
 }
 
+.o_sa_zatca_invoice .label-en {
+    display: inline-block;
+    min-width: 72px;
+}
+
 .o_sa_zatca_invoice .label-ar {
+    color: #0f6b4f;
+    margin-left: 6px;
+}
+
+.o_sa_zatca_invoice .sa-section-title {
+    overflow: hidden;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
     color: #0f6b4f;
 }
 
-.o_sa_zatca_invoice .table th {
+.o_sa_zatca_invoice .sa-section-title .label-ar {
+    float: right;
+}
+
+.o_sa_zatca_invoice .sa-company-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.o_sa_zatca_invoice .sa-company-logo {
+    max-height: 85px;
+    max-width: 180px;
+}
+
+.o_sa_zatca_invoice .sa-status-pill {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #0f6b4f;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.o_sa_zatca_invoice .sa-meta-row {
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.o_sa_zatca_invoice .sa-meta-row span:last-child {
+    float: right;
+    text-align: right;
+}
+
+.o_sa_zatca_invoice .sa-meta-table td {
+    border-top: 0 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 8px 10px !important;
+}
+
+.o_sa_zatca_invoice .sa-meta-table tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.o_sa_zatca_invoice .table th,
+.o_sa_zatca_invoice .sa-lines th {
     background-color: #0f6b4f !important;
     color: #ffffff !important;
     vertical-align: middle !important;
     text-align: center;
 }
 
-.o_sa_zatca_invoice .table td {
+.o_sa_zatca_invoice .table td,
+.o_sa_zatca_invoice .sa-lines td {
     vertical-align: middle !important;
+}
+
+.o_sa_zatca_invoice .sa-lines td {
+    border-color: #d1d5db !important;
+    padding: 8px !important;
+}
+
+.o_sa_zatca_invoice .sa-line-section td {
+    background-color: #f0fdf4;
+    color: #0f6b4f;
+    font-weight: 700;
+}
+
+.o_sa_zatca_invoice .sa-line-note td {
+    background-color: #f9fafb;
+    color: #4b5563;
+    font-style: italic;
 }
 
 .o_sa_zatca_invoice .total-row {
@@ -59,6 +156,25 @@
     font-weight: 700;
     color: #0f6b4f;
     line-height: 1.25;
+}
+
+.o_sa_zatca_invoice .sa-note-box .sa-block-body,
+.o_sa_zatca_invoice .sa-amount-words {
+    line-height: 1.65;
+}
+
+.o_sa_zatca_invoice .sa-totals-table td {
+    padding: 9px 10px !important;
+    border-color: #d1d5db !important;
+}
+
+.o_sa_zatca_invoice .sa-qr-wrap {
+    text-align: center;
+}
+
+.o_sa_zatca_invoice .sa-qr-image {
+    width: 140px;
+    height: 140px;
 }
 
 .o_sa_zatca_invoice .footer-line {

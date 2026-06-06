@@ -6,8 +6,7 @@
 Saudi Arabia ZATCA Invoice Report
 =================================
 
-This module customizes the standard Odoo invoice PDF by inheriting
-account.report_invoice_document.
+This module customizes the Saudi/GCC invoice PDF used in Odoo 18.
 
 Features:
 - English and Arabic bilingual invoice layout
@@ -24,14 +23,16 @@ Features:
     "license": "LGPL-3",
     "depends": [
         "account",
+        "l10n_gcc_invoice",
         "l10n_sa",
     ],
     "data": [
+        "views/account_move_views.xml",
         "views/report_invoice.xml",
     ],
     "assets": {
         "web.report_assets_common": [
-            "custom_zatca_invoice_report/static/src/css/zatca_invoice.css",
+            "ss_zatca_invoice_report/static/src/css/zatca_invoice.css",
         ],
     },
     "installable": True,
