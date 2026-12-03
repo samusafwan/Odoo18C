@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_sales_invoice_report" model="report.paperformat">
+        <field name="name">Sales Invoice Report A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">25</field>
+        <field name="margin_bottom">25</field>
+        <field name="margin_left">25</field>
+        <field name="margin_right">25</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_print_sales_invoice_report" model="ir.actions.report">
+        <field name="name">Sales Invoice Report</field>
+        <field name="model">ss.sales.invoice.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ss_sales_invoice_report.sales_invoice_document</field>
+        <field name="report_file">ss_sales_invoice_report.sales_invoice_document</field>
+        <field name="paperformat_id" ref="paperformat_sales_invoice_report"/>
+        <field name="groups_id" eval="[(4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <template id="sales_invoice_document">
+        <t t-call="web.html_container">
+            <div class="article" dir="ltr"
+                 t-att-data-oe-model="doc_model" t-att-data-oe-id="docs.id"
+                 t-att-data-oe-lang="docs.env.context.get('lang')">
+                <div class="page sales-invoice-print">
+                    <style>
+                        .sales-invoice-print { color: #113059; font: 10pt 'DejaVu Sans', sans-serif; }
+                        .sales-invoice-print .heading { border-top: 2pt solid #D7AB54; padding-top: 10pt; }
+                        .sales-invoice-print .heading h2 { font-size: 17pt; margin: 12pt 0; font-weight: bold; }
+                        .sales-invoice-print .heading .arabic { float: right; }
+                        .sales-invoice-print .period { background: #f2f5f8; padding: 8pt; margin-bottom: 16pt; }
+                        .sales-invoice-print table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 8pt; }
+                        .sales-invoice-print thead { display: table-header-group; }
+                        .sales-invoice-print tr { page-break-inside: avoid; }
+                        .sales-invoice-print th, .sales-invoice-print td { padding: 5pt 3pt; vertical-align: top; overflow-wrap: break-word; word-wrap: break-word; }
+                        .sales-invoice-print th { background: #113059; color: white; border-bottom: 2pt solid #D7AB54; text-align: left; }
+                        .sales-invoice-print td { border-bottom: 1px solid #d9e2eb; }
+                        .sales-invoice-print tbody tr:nth-child(even) { background: #f7f9fb; }
+                        .sales-invoice-print .number { text-align: right; }
+                        .sales-invoice-print .totals td { background: #eaf0f7; font-weight: bold; }
+                        .sales-invoice-print .invoice-count { margin-top: 8pt; }
+                        .sales-invoice-print .section + .section { page-break-before: always; }
+                    </style>
+
+                    <div t-if="not sections">
+                        <t t-call="ss_sales_invoice_report.sales_invoice_heading"/>
+                        <p>No invoices found for the selected dates.</p>
+                        <p dir="rtl">لا توجد فواتير خلال الفترة المحددة.</p>
+                    </div>
+
+                    <div t-foreach="sections" t-as="section" class="section">
+                        <t t-set="company" t-value="section['company']"/>
+                        <t t-set="currency" t-value="section['currency']"/>
+                        <t t-call="ss_sales_invoice_report.sales_invoice_heading"/>
+                        <p><strong>Currency / <span dir="rtl">العملة</span></strong>
+                            <span t-out="currency.name"/>
+                        </p>
+                        <table>
+                            <colgroup>
+                                <col style="width: 13%"/>
+                                <col style="width: 17%"/>
+                                <col style="width: 25%"/>
+                                <col style="width: 14%"/>
+                                <col style="width: 14%"/>
+                                <col style="width: 17%"/>
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Date<br/><span dir="rtl">التاريخ</span></th>
+                                    <th>Invoice Number<br/><span dir="rtl">رقم الفاتورة</span></th>
+                                    <th>Customer Name<br/><span dir="rtl">اسم العميل</span></th>
+                                    <th class="number">Subtotal<br/><span dir="rtl">المجموع الفرعي</span></th>
+                                    <th class="number">VAT Amount<br/><span dir="rtl">مبلغ الضريبة</span></th>
+                                    <th class="number">Invoice Amount<br/><span dir="rtl">إجمالي الفاتورة</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="section['invoices']" t-as="invoice">
+                                    <td><span t-field="invoice.invoice_date"/></td>
+                                    <td><span t-field="invoice.name"/></td>
+                                    <td dir="auto"><span t-field="invoice.partner_id.name"/></td>
+                                    <td class="number"><span t-field="invoice.amount_untaxed"/></td>
+                                    <td class="number"><span t-field="invoice.amount_tax"/></td>
+                                    <td class="number"><span t-field="invoice.amount_total"/></td>
+                                </tr>
+                                <tr class="totals">
+                                    <td colspan="3">Totals / <span dir="rtl">الإجماليات</span></td>
+                                    <td class="number"><span t-out="section['subtotal']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                    <td class="number"><span t-out="section['vat']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                    <td class="number"><span t-out="section['total']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="invoice-count">Invoice count / <span dir="rtl">عدد الفواتير</span>
+                            <span t-out="len(section['invoices'])"/>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer" dir="ltr" style="font-family: 'DejaVu Sans', sans-serif; color: #113059; font-size: 8pt;">
+                <div style="border-top: 1px solid #d9e2eb; padding-top: 4pt; text-align: right;">
+                    Page <span class="page"/> of <span class="topage"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="sales_invoice_heading">
+        <div class="heading">
+            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Company logo"
+                 style="max-width: 120pt; max-height: 36pt; vertical-align: middle; margin-right: 8pt;"/>
+            <strong t-out="company.name"/>
+            <h2>Sales Invoice Report <span class="arabic" dir="rtl">تقرير فواتير المبيعات</span></h2>
+            <div class="period">
+                <strong>From Date / <span dir="rtl">من تاريخ</span></strong>
+                <span t-out="date_from"/>
+                <span style="display: inline-block; width: 16pt;"/>
+                <strong>To Date / <span dir="rtl">إلى تاريخ</span></strong>
+                <span t-out="date_to"/>
+            </div>
+        </div>
+    </template>
+</odoo>
