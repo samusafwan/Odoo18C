@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sc_adjustment_sale,Sales Core adjustment sales,model_sales_core_adjustment,sales_team.group_sale_salesman,1,1,1,1
+access_sc_adjustment_invoice,Sales Core adjustment invoicing,model_sales_core_adjustment,account.group_account_invoice,1,1,1,1
