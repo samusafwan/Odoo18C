@@ -1,0 +1,29 @@
+<odoo>
+    <!-- Run after Saudi localization descendants, preserving their QR/legal/date/payment content. -->
+    <template id="sa_invoice_standard" inherit_id="l10n_sa.arabic_english_invoice" priority="90">
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">sales_core.external_layout_standard</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]/h3" position="attributes">
+            <attribute name="class">print-document-title</attribute>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="attributes">
+            <attribute name="class">quote-panel print-info-panel mb-2</attribute>
+        </xpath>
+        <xpath expr="//table[@name='invoice_line_table']" position="replace">
+            <t t-call="sales_core.invoice_items_standard"/>
+        </xpath>
+        <xpath expr="//div[@id='total']" position="before">
+            <div class="quote-panel-label" t-translation="off">Totals <span dir="rtl" lang="ar">الإجماليات</span></div>
+        </xpath>
+        <xpath expr="//div[@id='total']" position="after">
+            <div class="quote-panel sc-amount-words" t-if="not o.company_id.display_invoice_amount_total_words">
+                <strong t-translation="off">Amount in Words / <span dir="rtl" lang="ar">المبلغ كتابة</span></strong>
+                <div t-out="o.currency_id.with_context(lang='en_US').amount_to_text(o.amount_total)"/>
+            </div>
+        </xpath>
+        <xpath expr="//p[@name='note']" position="after">
+            <t t-call="sales_core.invoice_signoff"/>
+        </xpath>
+    </template>
+</odoo>

@@ -10,20 +10,30 @@ Installable addon for quotations, sales orders and customer invoices.
 - Header **Manual Round-off** button: positive amount plus Deduct/Add. 63.25 minus 0.25 = 63.00. Round-off has no tax; the VAT amount stays unchanged. It is a normal accounting adjustment line, not Odoo's automatic cash rounding.
 - Item **Price History** icon: posted invoices and credit notes for that exact product variant, all customers within existing access rules. Shows customer, invoice/date, quantity, unit, currency, price, discount, tax and totals. Search by customer or invoice. Credit notes are identified by their document numbers and can be filtered separately.
 - Sales > Item Invoice Price History provides the list for all items.
-- Adjustment lines flow into invoices through Odoo's normal order invoicing. Standard printed reports include them as document lines; this addon does not replace report templates.
+- Adjustment lines flow into invoices through Odoo's normal order invoicing.
+- Printed quotations and sales orders use your supplied bilingual `sale.report_saleorder_document.xml` design: company letterhead, seller/buyer registers, nine-column item table, notes, totals, amount in words and signatures. Global Discount and Manual Round-off have bilingual labels.
+- Standard account invoices use the same fonts, party panels, grid and signatures while retaining native totals, payments, terms and payment QR content.
+- The included **Sales Core - Saudi Bilingual Print** companion addon applies the same style to the Saudi/GCC invoice route and preserves the localization's title, QR block, legal notice, issue timestamp and payment content. Install it when Saudi localization is installed.
 
 ## Installation and setup
 
 1. Back up the database and install on an Odoo 18 staging database first.
-2. Copy the `sales_core` directory into a configured addons directory; restart Odoo.
+2. Copy the `sales_core` and `sales_core_sa_print` directories into a configured addons directory; restart Odoo.
 3. Update the Apps list and install **Sales Core** (remove the Apps search filter if needed).
 4. As an administrator/accounting manager, open Settings > Users & Companies > Companies > your company > Sales Core. Set **Manual Round-off Account**, separately for each company.
 5. Configure the income account on the **Global Discount** service product (or its product category) for each company. The **Manual Round-off** product is supplied too; its invoice account is explicitly taken from the company setting.
-6. Users need normal Sales/Invoicing access. Price History requires existing invoice read access; this addon does not grant sales staff unrestricted access to accounting or other companies. Grant suitable standard accounting rights only to staff who should see invoice history.
+6. Price History is visible to Sales and Invoicing users and accounting readers. Odoo's Sales module already grants salespeople limited read access to invoice lines; normal record rules still determine which history rows they can see. This addon adds no accounting access grants and does not bypass those rules.
+7. For Saudi companies using `l10n_sa`, install **Sales Core - Saudi Bilingual Print** too. Its auto-install flag also enables it when both dependencies are installed and the Apps list has been updated. If upgrading from Sales Core 18.0.1.0.0, upgrade Sales Core to load the report templates.
 
 ## Usage
 
-Save the quotation, order or invoice. Use the header Discount or Manual Round-off button. Apply again to replace the adjustment of that type; enter zero to remove it. Discounts and round-off are separate, so replacing a discount preserves the round-off, and vice versa.
+Price History opens a read-only list dialog using the currently selected product, including on unsaved lines/documents. It does not save the document or leave its editing screen. Select an existing product first.
+
+Save the quotation, order or invoice before using the header Discount or Manual Round-off button. Apply again to replace the adjustment of that type; enter zero to remove it. Discounts and round-off are separate, so replacing a discount preserves the round-off, and vice versa.
+
+For the 18.0.1.1.2 update, replace the addon directory, restart Odoo, **upgrade Sales Core**, then press Ctrl+F5 to load the new widget/assets. Restarting or refreshing alone does not update the stored views. The widget appears as a Price History column; enable it from the item table's optional-columns menu if you previously hid it.
+
+The history dialog is read-only and does not open journal-item forms or navigate through customer/product links. Close the dialog to resume editing the same unsaved document.
 
 Discounts are snapshots, like Odoo's built-in sales global discounts. **Reapply after changing items, prices, taxes, item discounts or quantities**, then set the final round-off. Prefer the Sales Core header button; do not combine it with native/manual negative discount lines.
 
@@ -37,12 +47,12 @@ Adjustments are allowed on editable quotations, unlocked orders before any invoi
 - Downpayment lines are excluded from order discount calculations. Adjustments are order-invoiced service lines with quantity 1: on partial deliveries their full value can be invoiced on the first regular invoice. **They are not proportionally spread across partial invoices.** For partial billing, apply the adjustment to each draft invoice as appropriate.
 - Different currencies and units are shown explicitly in history; prices are not converted into a common currency or unit.
 - Multi-company record rules and standard permissions remain in force. No elevated reads of customer price history are used.
-- Custom bilingual reports already in this workspace are not modified. Verify their output on staging.
+- The original quotation, delivery-slip and HTML concept files in the workspace are preserved. A packaged copy of your quotation design replaces the sale report architecture. The delivery-slip template is a design reference and is not installed or modified by this addon. Existing Studio/custom inherited views may need reconciliation on staging because they can target nodes changed by the print templates.
 - Saudi electronic invoicing/XML and tax reporting must be checked against your installed localization on staging. A tax-free manual adjustment line is not a certified implementation of a localization-specific payable-rounding XML element.
 
 ## Validation
 
-The delivery includes Odoo integration tests for discounts, mixed/included taxes, replacement/removal, round-off, transfer to invoices, invalid inputs, posted-invoice protection and history filtering.
+The delivery includes Odoo integration tests for discounts, mixed/included taxes, replacement/removal, round-off, transfer to invoices, invalid inputs, posted-invoice protection, history filtering/access and HTML report rendering. Frontend regression tests cover clicking Price History on a new quotation or invoice with a new item line, without a save call. The client also forces a popup if another addon supplies a different action target.
 
 Run against a disposable Odoo 18 test database:
 
@@ -50,4 +60,12 @@ Run against a disposable Odoo 18 test database:
 odoo-bin -d sales_core_test --addons-path=/path/to/odoo/addons,/path/to/custom-addons -i sales_core --test-enable --test-tags /sales_core --stop-after-init
 ```
 
-No Odoo server or PostgreSQL runtime is available in the authoring workspace, so these integration tests have not been executed here. Python/XML parsing, manifest references and package contents are checked locally. Before production, verify module installation, access with an actual Sales user and an Invoice user, multi-company isolation, posted journal balancing, partial invoicing behavior, printed documents and your Saudi e-invoicing integration.
+Run the browser regression tests on an Odoo development/test server at `/web/tests`, filtering for `Price History`. These require the Odoo web test runner.
+
+The isolated widget-logic checks can run without Odoo:
+
+```sh
+node --test sales_core/tests/test_price_history_widget.cjs
+```
+
+For version 18.0.1.1.2, all six isolated widget tests passed locally. Python/XML parsing, JavaScript syntax, manifest/asset references and package contents are also checked locally. No Odoo server or PostgreSQL runtime is available in the authoring workspace, so the Odoo integration and browser tests have not been executed here. Before production, verify module installation, access with an actual Sales user and an Invoice user, multi-company isolation, posted journal balancing, partial invoicing behavior, printed documents and your Saudi e-invoicing integration.

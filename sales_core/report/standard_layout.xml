@@ -1,0 +1,421 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="print_standard_style">
+        <style>
+                [data-quotation-sheet] {
+                    color: #242424;
+                    font-family: Cairo, "DejaVu Sans", Arial, sans-serif;
+                    font-size: 9pt;
+                    line-height: 1.35;
+                }
+                [data-quotation-sheet] [lang="ar"] { unicode-bidi: embed; }
+                [data-quotation-sheet] p,
+                [data-quotation-sheet] address { margin-bottom: 3px; }
+                [data-quotation-sheet] .party-register-pair {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: collapse;
+                    margin: 0 0 8px;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td {
+                    width: 50%;
+                    vertical-align: top;
+                    padding: 0 4px 0 0;
+                    border: 0;
+                }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td + td { padding: 0 0 0 4px; }
+                [data-quotation-sheet] .party-register {
+                    border: 1px solid #242424;
+                    font-size: 7.5pt;
+                    line-height: 1.2;
+                }
+                [data-quotation-sheet] .party-register-heading {
+                    color: #132664;
+                    border-bottom: 1px solid #242424;
+                    padding: 3px 5px;
+                    font-weight: bold;
+                }
+                [data-quotation-sheet] .party-register-heading [lang="ar"] { float: right; }
+                [data-quotation-sheet] .party-register table {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: separate;
+                    border-spacing: 3px 0;
+                    margin: 0 0 3px;
+                }
+                [data-quotation-sheet] .party-register th,
+                [data-quotation-sheet] .party-register td {
+                    border: 0;
+                    padding: 2px 0;
+                    vertical-align: top;
+                    overflow-wrap: break-word;
+                    word-wrap: break-word;
+                }
+                [data-quotation-sheet] .party-register th { font-weight: normal; text-align: left; }
+                [data-quotation-sheet] .party-register td:last-child { text-align: right; }
+                [data-quotation-sheet] .party-register td.party-register-value {
+                    text-align: center;
+                    border-bottom: 1px dotted #999;
+                }
+                [data-quotation-sheet] .quote-panel {
+                    border: 1px solid #bcbcbc;
+                    border-radius: 4px;
+                    padding: 5px 7px;
+                    overflow-wrap: break-word;
+                    word-wrap: break-word;
+                }
+                [data-quotation-sheet] .quote-panel-label {
+                    font-weight: bold;
+                    border-bottom: 1px solid #d1d1d1;
+                    padding-bottom: 3px;
+                    margin-bottom: 4px;
+                }
+                [data-quotation-sheet] .quote-panel-label [lang="ar"] { float: right; }
+                [data-quotation-sheet] #informations {
+                    margin: 0 0 8px !important;
+                    padding: 0;
+                    display: block;
+                    font-size: 8.5pt;
+                }
+                [data-quotation-sheet] #informations &gt; .col {
+                    display: inline-block;
+                    vertical-align: top;
+                    width: 33%;
+                    padding: 2px 5px;
+                }
+                [data-quotation-sheet] #quote_items {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: collapse;
+                    margin: 0 0 8px;
+                }
+                [data-quotation-sheet] .quote-items-label { text-align: center; }
+                [data-quotation-sheet] .quote-items-label [lang="ar"] { float: none; margin-left: 6px; }
+                [data-quotation-sheet] #quote_items th,
+                [data-quotation-sheet] #quote_items td {
+                    border: 1px solid #bcbcbc !important;
+                    background: transparent !important;
+                    color: #000 !important;
+                    padding: 3px;
+                    font-size: 8pt;
+                    vertical-align: middle;
+                    text-align: center !important;
+                    word-wrap: break-word;
+                }
+                [data-quotation-sheet] #quote_items th {
+                    font-weight: bold;
+                    line-height: 1.25;
+                    white-space: normal;
+                }
+                [data-quotation-sheet] #quote_items tr { page-break-inside: avoid; }
+                [data-quotation-sheet] #quote_items .quote-grid-fill td { padding: 0; }
+                [data-quotation-sheet] #total {
+                    display: block;
+                    margin: 0 0 8px !important;
+                    padding: 0;
+                }
+                [data-quotation-sheet] .quote-summary-panel {
+                    display: inline-block;
+                    width: 48.5%;
+                    padding: 0;
+                    vertical-align: top;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .quote-summary-panel + .quote-summary-panel { margin-left: 2%; }
+                [data-quotation-sheet] #total .o_total_table { margin: 0; width: 100%; }
+                [data-quotation-sheet] #total .o_total_table td { padding: 3px 5px; border: 1px solid #bcbcbc; }
+                [data-quotation-sheet] #total .o_total_table .o_total td { background: #ededed; font-weight: bold; }
+                [data-quotation-sheet] .quote-terms { margin-bottom: 8px; }
+                [data-quotation-sheet] .quote-signoff {
+                    display: table;
+                    table-layout: fixed;
+                    width: 100%;
+                    margin-top: 3mm;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .quote-signoff-field {
+                    display: table-cell;
+                    width: 50%;
+                    vertical-align: top;
+                }
+                [data-quotation-sheet] .quote-signoff-field + .quote-signoff-field { padding-left: 5mm; }
+                [data-quotation-sheet] .quote-signoff-line {
+                    width: 85%;
+                    height: 12mm;
+                    border-bottom: 1px solid #777;
+                }
+                [data-quotation-sheet] .print-letterhead {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: collapse;
+                    border-bottom: 1px solid #777;
+                    margin: 0 0 4px;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .print-letterhead,
+                [data-quotation-sheet] .print-letterhead td { background: transparent !important; }
+                [data-quotation-sheet] .print-letterhead td { border: 0 !important; padding: 0 3px 3px; vertical-align: middle; }
+                [data-quotation-sheet] .print-letterhead-contact { width: 38%; font-size: 7.5pt; word-wrap: break-word; }
+                [data-quotation-sheet] .print-letterhead-contact[dir="rtl"] { text-align: right; }
+                [data-quotation-sheet] .print-letterhead-logo { width: 24%; text-align: center; }
+                [data-quotation-sheet] .print-letterhead-logo img { max-width: 100%; max-height: 14mm; }
+                [data-quotation-sheet] .print-document-title { text-align: center; color: #242424; font-size: 15pt; font-weight: bold; margin: 3px 0 5px; }
+                [data-quotation-sheet] .print-document-title [lang="ar"] { margin-left: 6px; }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td,
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td + td { padding: 0; }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td + td .party-register { border-left: 0; }
+                [data-quotation-sheet] .print-info-panel { border-radius: 0 !important; }
+            </style>
+        <style>
+[data-quotation-sheet] table[name="invoice_line_table"] { width:100%; table-layout:fixed; border-collapse:collapse; margin:0 0 8px; }
+[data-quotation-sheet] table[name="invoice_line_table"] th,
+[data-quotation-sheet] table[name="invoice_line_table"] td { border:1px solid #bcbcbc !important; padding:3px; font-size:8pt; text-align:center !important; vertical-align:middle; word-wrap:break-word; color:#000; }
+[data-quotation-sheet] table[name="invoice_line_table"] thead { display:table-header-group; }
+[data-quotation-sheet] table[name="invoice_line_table"] tr { page-break-inside:avoid; }
+[data-quotation-sheet] #right-elements { width:49%; margin:0 !important; }
+[data-quotation-sheet] #total .col-6 { width:100%; }
+[data-quotation-sheet] #total td { border:1px solid #bcbcbc; }
+[data-quotation-sheet] .sc-amount-words { margin:6px 0; page-break-inside:avoid; }
+[data-quotation-sheet] .sc-localization-block { margin:5px 0; page-break-inside:avoid; }
+[data-quotation-sheet] .sc-localization-block img { max-width:35mm; max-height:35mm; }
+[data-quotation-sheet] .print-info-panel .row { margin:0; }
+[data-quotation-sheet] .sc-invoice-signoff { margin-top:6mm; }
+</style>
+    </template>
+    <template id="print_standard_parties">
+        <t t-set="quotation_company" t-value="o.company_id" />
+        <table class="print-letterhead o_ignore_layout_styling">
+            <tbody>
+                <tr>
+                    <td class="print-letterhead-contact">
+                        <strong t-field="quotation_company.name" />
+                        <div t-if="quotation_company.city or quotation_company.country_id">
+                            <span t-field="quotation_company.city" />
+                            <t t-if="quotation_company.city and quotation_company.country_id">, </t>
+                            <span t-field="quotation_company.country_id.name" />
+                        </div>
+                    </td>
+                    <td class="print-letterhead-logo">
+                        <img t-if="quotation_company.logo" t-att-src="image_data_uri(quotation_company.logo)" alt="Company logo" />
+                    </td>
+                    <td class="print-letterhead-contact" dir="rtl" lang="ar">
+                        <strong t-if="'name_lang2' in quotation_company.partner_id and quotation_company.partner_id.name_lang2" t-out="quotation_company.partner_id.name_lang2" />
+                        <div t-if="quotation_company.phone">
+                            <span t-translation="off">الهاتف</span>
+                            <bdi dir="ltr" t-field="quotation_company.phone" />
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="party-register-pair o_ignore_layout_styling">
+            <tbody>
+                <tr>
+                    <td t-foreach="[(quotation_company.partner_id, 'Seller Information', 'معلومات البائع', forced_vat or quotation_company.vat, 'Other Seller ID'), (o.partner_id, 'Buyer Information', 'معلومات المشتري', o.partner_id.vat, 'Other Buyer ID')]" t-as="party_details">
+                        <t t-set="party" t-value="party_details[0]" />
+                        <div class="party-register">
+                            <div class="party-register-heading">
+                                <span t-out="party_details[1]" />
+                                <span dir="rtl" lang="ar" t-out="party_details[2]" />
+                            </div>
+                            <table>
+                                <colgroup>
+                                    <col style="width: 24%;" />
+                                    <col style="width: 53%;" />
+                                    <col style="width: 23%;" />
+                                </colgroup>
+                                <tbody>
+                                    <tr>
+                                        <th t-translation="off" scope="row">Name</th>
+                                        <td class="party-register-value">
+                                            <span t-field="party.name" />
+                                            <div t-if="'name_lang2' in party and party.name_lang2 and party.name_lang2 != party.name" dir="rtl" lang="ar" t-out="party.name_lang2" />
+                                        </td>
+                                        <td t-translation="off" dir="rtl" lang="ar">الاسم</td>
+                                    </tr>
+                                    <tr t-foreach="[                                             ('Building No.', 'رقم المبنى', party.l10n_sa_edi_building_number if 'l10n_sa_edi_building_number' in party else ''),                                             ('Street Name', 'اسم الشارع', party.street),                                             ('District', 'الحي', party.street2),                                             ('City', 'المدينة', party.city),                                             ('Country', 'الدولة', party.country_id.name),                                             ('Postal Code', 'الرمز البريدي', party.zip),                                             ('VAT Number', 'الرقم الضريبي', party_details[3]),                                             (party_details[4], 'معرّف آخر', (party.l10n_sa_additional_identification_number if 'l10n_sa_additional_identification_number' in party else False) or party.company_registry)                                         ]" t-as="detail">
+                                        <th t-out="detail[0]" scope="row" />
+                                        <td class="party-register-value" t-out="detail[2] or ''" />
+                                        <td dir="rtl" lang="ar" t-out="detail[1]" />
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+    <template id="external_layout_standard">
+        <div class="article" dir="ltr" data-quotation-sheet="1" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="sales_core.print_standard_style" />
+            <t t-call="sales_core.print_standard_parties" />
+            <div t-if="custom_header_sa" class="sc-localization-block" t-out="custom_header_sa" />
+            <div t-if="information_block" class="sc-localization-block" t-out="information_block" />
+            <t t-out="0" />
+        </div>
+        <div class="footer" dir="ltr" style="font-size: 8pt; color: #242424;">
+            <div style="border-top: 1px solid #777; padding-top: 4px;">
+                <div t-if="not is_html_empty(o.company_id.report_footer)" t-field="o.company_id.report_footer" />
+                <div t-if="report_type == 'pdf'" style="text-align: right;">
+                    <span class="page" /> / <span class="topage" />
+                </div>
+            </div>
+            <div t-if="additional_footer_text" t-out="additional_footer_text" />
+        </div>
+    </template>
+    <template id="invoice_items_standard">
+        <div class="quote-panel-label quote-items-label" t-translation="off">Item Details / <span dir="rtl" lang="ar">تفاصيل الأصناف</span>
+        </div>
+        <table name="invoice_line_table" class="o_has_total_table table o_main_table table-borderless" id="quote_items">
+            <colgroup>
+                <col style="width: 26%;" />
+                <col style="width: 7%;" />
+                <col style="width: 7%;" />
+                <col style="width: 11%;" />
+                <col style="width: 7%;" />
+                <col style="width: 11%;" />
+                <col style="width: 7%;" />
+                <col style="width: 11%;" />
+                <col style="width: 13%;" />
+            </colgroup>
+            <thead style="display: table-header-group">
+                <tr>
+                    <th name="th_description" class="text-start">
+                        <span t-translation="off">Description<br />
+                            <span dir="rtl" lang="ar">الوصف</span>
+                        </span>
+                    </th>
+                    <th name="th_quantity" class="text-end text-nowrap">
+                        <span t-translation="off">Qty<br />
+                            <span dir="rtl" lang="ar">الكمية</span>
+                        </span>
+                    </th>
+                    <th name="th_uom">
+                        <span t-translation="off">UOM<br />
+                            <span dir="rtl" lang="ar">الوحدة</span>
+                        </span>
+                    </th>
+                    <th name="th_priceunit" class="text-end text-nowrap">
+                        <span t-translation="off">Unit Price<br />
+                            <span dir="rtl" lang="ar">سعر الوحدة</span>
+                        </span>
+                    </th>
+                    <th name="th_discount" class="text-end">
+                        <span>
+                            <span t-translation="off">Disc.%<br />
+                                <span dir="rtl" lang="ar">الخصم</span>
+                            </span>
+                        </span>
+                    </th>
+                    <th name="th_subtotal" class="text-end">
+                        <span>
+                            <span t-translation="off">Subtotal<br />
+                                <span dir="rtl" lang="ar">غير شامل الضريبة</span>
+                            </span>
+                        </span>
+                    </th>
+                    <th name="th_taxes" class="text-end">
+                        <span t-translation="off">VAT %<br />
+                            <span dir="rtl" lang="ar">نسبة الضريبة</span>
+                        </span>
+                    </th>
+                    <th name="th_vat_amount">
+                        <span t-translation="off">VAT Amount<br />
+                            <span dir="rtl" lang="ar">مبلغ الضريبة</span>
+                        </span>
+                    </th>
+                    <th name="th_total">
+                        <span t-translation="off">Total<br />
+                            <span dir="rtl" lang="ar">الإجمالي</span>
+                        </span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="invoice_tbody">
+                <t t-set="current_section" t-value="False" />
+                <t t-set="current_subtotal" t-value="0" />
+                <t t-foreach="o.invoice_line_ids.sorted(key=lambda line: (line.sequence, line.id))" t-as="line">
+                    <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+                    <tr t-if="line.display_type == 'product'">
+                        <td name="account_invoice_line_name">
+                            <span t-if="line.sc_adjustment_kind == 'discount'" t-translation="off"><span t-field="line.name"/> / <span dir="rtl" lang="ar">خصم إجمالي</span>
+                            </span>
+                            <span t-elif="line.sc_adjustment_kind == 'roundoff'" t-translation="off">Manual Round-off / <span dir="rtl" lang="ar">تعديل التقريب</span>
+                            </span>
+                            <span t-else="" t-field="line.name" t-options="{'widget': 'text'}" dir="auto" />
+                        </td>
+                        <td name="td_quantity">
+                            <span t-field="line.quantity" />
+                        </td>
+                        <td name="td_uom">
+                            <span t-field="line.product_uom_id" />
+                        </td>
+                        <td name="td_price_unit">
+                            <span t-if="line.discount &lt; 0" t-out="line.price_unit * (1 - line.discount / 100)" t-options="{'widget': 'float', 'decimal_precision': 'Product Price'}"/>
+                            <span t-else="" t-field="line.price_unit" />
+                        </td>
+                        <td name="td_discount">
+                            <span t-if="line.discount &gt; 0"><span t-field="line.discount"/>%</span>
+                            <span t-else="">—</span>
+                        </td>
+                        <td name="td_subtotal">
+                            <span t-field="line.price_subtotal" t-options="{'widget':'monetary', 'display_currency':o.currency_id}" />
+                        </td>
+                        <td name="td_taxes">
+                            <span t-out="', '.join(('%g%%' % tax.amount) if tax.amount_type in ('percent', 'division') else (tax.invoice_label or tax.name) for tax in line.tax_ids.flatten_taxes_hierarchy()) or '—'" />
+                        </td>
+                        <td name="td_vat_amount">
+                            <span t-out="line.l10n_gcc_invoice_tax_amount if 'l10n_gcc_invoice_tax_amount' in line else line.price_total - line.price_subtotal" t-options="{'widget':'monetary', 'display_currency':o.currency_id}" />
+                        </td>
+                        <td name="td_total">
+                            <span t-field="line.price_total" t-options="{'widget':'monetary', 'display_currency':o.currency_id}" />
+                        </td>
+                    </tr>
+                    <tr t-elif="line.display_type == 'line_section'" class="o_line_section fw-bold">
+                        <td colspan="9">
+                            <span t-field="line.name" />
+                        </td>
+                    </tr>
+                    <tr t-elif="line.display_type == 'line_note'" class="o_line_note fst-italic">
+                        <td colspan="9">
+                            <span t-field="line.name" />
+                        </td>
+                    </tr>
+                    <t t-if="line.display_type == 'line_section'">
+                        <t t-set="current_section" t-value="line"/>
+                        <t t-set="current_subtotal" t-value="0"/>
+                    </t>
+                    <t t-if="current_section and (line_last or o.invoice_line_ids.sorted(key=lambda item: (item.sequence, item.id))[line_index + 1].display_type == 'line_section')">
+                        <tr class="is-subtotal">
+                            <td colspan="9">
+                                <strong t-translation="off">Subtotal / <span dir="rtl" lang="ar">المجموع الفرعي</span></strong>
+                                <span t-out="current_subtotal" t-options="{'widget':'monetary', 'display_currency':o.currency_id}"/>
+                            </td>
+                        </tr>
+                        <t t-set="current_section" t-value="False"/>
+                    </t>
+                </t>
+            </tbody>
+        </table>
+    </template>
+    <template id="invoice_signoff">
+        <div class="quote-signoff sc-invoice-signoff">
+            <div class="quote-signoff-field">
+                <strong>
+                    <span t-translation="off">Prepared By <span dir="rtl" lang="ar">أعده</span>
+                    </span>
+                </strong>
+                <div t-if="o.invoice_user_id" t-field="o.invoice_user_id" />
+            </div>
+            <div class="quote-signoff-field">
+                <strong>
+                    <span t-translation="off">Authorized Signature <span dir="rtl" lang="ar">التوقيع المعتمد</span>
+                    </span>
+                </strong>
+                <div class="quote-signoff-line" />
+            </div>
+        </div>
+    </template>
+</odoo>

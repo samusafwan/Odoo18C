@@ -1,4 +1,4 @@
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -20,20 +20,30 @@ def adjustment_action(record, kind):
     }
 
 
-def history_action(line):
-    line.ensure_one()
-    if not line.product_id:
-        raise UserError(_('Select and save an item first.'))
-    action = line.env['ir.actions.actions']._for_xml_id('sales_core.action_price_history')
+def history_action(product):
+    if not product:
+        raise UserError(_('Select an item first.'))
+    product.ensure_one()
+    product.check_access('read')
+    product.env['account.move.line'].check_access('read')
+    action = product.env['ir.actions.actions']._for_xml_id('sales_core.action_price_history')
     action['domain'] = [
-        ('product_id', '=', line.product_id.id),
+        ('product_id', '=', product.id),
         ('move_id.move_type', 'in', ['out_invoice', 'out_refund']),
         ('move_id.state', '=', 'posted'),
         ('display_type', '=', 'product'),
         ('sc_adjustment_kind', '=', False),
+        ('company_id', 'in', product.env.companies.ids),
     ]
-    action['context'] = {'create': False, 'edit': False, 'delete': False}
-    action['name'] = _('Invoice Prices: %s', line.product_id.display_name)
+    action['context'] = {
+        'allowed_company_ids': product.env.companies.ids,
+        'create': False, 'edit': False, 'delete': False,
+    }
+    action['views'] = [(product.env.ref('sales_core.view_price_history_list').id, 'list')]
+    action['view_mode'] = 'list'
+    action['name'] = _('Invoice Prices: %s', product.display_name)
+    # A dialog keeps the unsaved parent document mounted and editable.
+    action['target'] = 'new'
     return action
 
 
@@ -51,9 +61,16 @@ class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
     sc_adjustment_kind = fields.Selection(KINDS, copy=True, index=True)
+    sc_price_history = fields.Boolean(string='Price History', compute='_compute_sc_price_history')
+
+    @api.depends('product_id')
+    def _compute_sc_price_history(self):
+        for line in self:
+            line.sc_price_history = bool(line.product_id)
 
     def action_sc_price_history(self):
-        return history_action(self)
+        self.ensure_one()
+        return history_action(self.product_id)
 
     def _check_line_unlink(self):
         # Allow replacing our adjustments on confirmed, uninvoiced orders only.
@@ -87,6 +104,20 @@ class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
     sc_adjustment_kind = fields.Selection(KINDS, copy=True, index=True)
+    sc_price_history = fields.Boolean(string='Price History', compute='_compute_sc_price_history')
+
+    @api.depends('product_id')
+    def _compute_sc_price_history(self):
+        for line in self:
+            line.sc_price_history = bool(line.product_id)
+
+    @api.model
+    def sc_get_price_history_action(self, product_id):
+        # Product ID comes from the browser's current row; no line/order ID is needed.
+        if type(product_id) is not int or product_id <= 0:
+            raise UserError(_('Select an existing item first.'))
+        return history_action(self.env['product.product'].browse(product_id).exists())
 
     def action_sc_price_history(self):
-        return history_action(self)
+        self.ensure_one()
+        return history_action(self.product_id)

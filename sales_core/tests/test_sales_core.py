@@ -1,5 +1,5 @@
 from odoo import Command
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -132,10 +132,54 @@ class TestSalesCore(AccountTestInvoicingCommon):
         move.action_post()
         action = move.invoice_line_ids.action_sc_price_history()
         self.assertIn(('product_id', '=', self.product.id), action['domain'])
+        self.assertIn(('company_id', 'in', self.env.companies.ids), action['domain'])
+        self.assertEqual(action['views'], [(self.env.ref('sales_core.view_price_history_list').id, 'list')])
         self.assertIn(('move_id.state', '=', 'posted'), action['domain'])
         results = self.env['account.move.line'].search(action['domain'])
         self.assertTrue(move.invoice_line_ids <= results)
         self.assertFalse(draft.invoice_line_ids & results)
+
+    def test_history_without_saved_document(self):
+        action = self.env['account.move.line'].sc_get_price_history_action(self.product.id)
+        self.assertEqual(action['target'], 'new')
+        self.assertIn(('product_id', '=', self.product.id), action['domain'])
+        # Neither this method nor its action needs an order, invoice or saved line.
+        unsaved = self.env['sale.order.line'].new({'product_id': self.product.id})
+        self.assertIn(('product_id', '=', self.product.id), unsaved.action_sc_price_history()['domain'])
+
+    def test_history_rejects_invalid_products(self):
+        for product_id in (False, True, 0, -1, '1', 1.5):
+            with self.assertRaises(UserError):
+                self.env['account.move.line'].sc_get_price_history_action(product_id)
+
+    def test_history_requires_invoice_access(self):
+        internal_user = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Sales Core Internal Only', 'login': 'sales_core_internal_only',
+            'company_id': self.company.id,
+            'company_ids': [Command.set(self.company.ids)],
+            'groups_id': [Command.set([
+                self.env.ref('base.group_user').id,
+            ])],
+        })
+        with self.assertRaises(AccessError):
+            self.env['account.move.line'].with_user(internal_user).with_context(
+                allowed_company_ids=self.company.ids,
+            ).sc_get_price_history_action(self.product.id)
+
+    def test_sales_user_can_open_history_with_standard_read_access(self):
+        sales_user = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Sales Core Sales Only', 'login': 'sales_core_sales_only',
+            'company_id': self.company.id,
+            'company_ids': [Command.set(self.company.ids)],
+            'groups_id': [Command.set([
+                self.env.ref('base.group_user').id,
+                self.env.ref('sales_team.group_sale_salesman').id,
+            ])],
+        })
+        action = self.env['account.move.line'].with_user(sales_user).with_context(
+            allowed_company_ids=self.company.ids,
+        ).sc_get_price_history_action(self.product.id)
+        self.assertEqual(action['target'], 'new')
 
     def test_roundoff_invoice_posts_balanced(self):
         move = self.invoice(price=55)
@@ -153,3 +197,32 @@ class TestSalesCore(AccountTestInvoicingCommon):
         fixed = self.tax15.copy({'name': 'Fixed tax', 'amount_type': 'fixed', 'amount': 2})
         with self.assertRaises(UserError), self.cr.savepoint():
             self.adjust(self.invoice(taxes=fixed), percentage=10)
+
+    def test_invoice_standard_html(self):
+        move = self.invoice(price=55)
+        self.adjust(move, kind='roundoff', amount=.25)
+        html, _format = self.env['ir.actions.report']._render_qweb_html(
+            'account.account_invoices', move.ids,
+        )
+        text = html.decode()
+        self.assertIn('party-register-pair', text)
+        self.assertIn('invoice_line_table', text)
+        self.assertIn('تعديل التقريب', text)
+        self.assertIn('sc-invoice-signoff', text)
+
+    def test_quotation_standard_html(self):
+        order = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [Command.create({
+                'product_id': self.product.id, 'product_uom_qty': 1,
+                'price_unit': 55, 'tax_id': [Command.set(self.tax15.ids)],
+            })],
+        })
+        self.adjust(order, percentage=20)
+        html, _format = self.env['ir.actions.report']._render_qweb_html(
+            'sale.action_report_saleorder', order.ids,
+        )
+        text = html.decode()
+        self.assertIn('party-register-pair', text)
+        self.assertIn('quote_items', text)
+        self.assertIn('خصم إجمالي', text)

@@ -1,0 +1,618 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="sale_document_standard" inherit_id="sale.report_saleorder_document" priority="90">
+        <xpath expr="." position="replace">
+            <t t-name="sale.report_saleorder_document">
+                <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)" />
+                <t t-set="quotation_company" t-value="doc.company_id.sudo()" />
+                <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-data-oe-lang="doc.env.context.get('lang')">
+                    <t t-set="forced_vat" t-value="doc.fiscal_position_id.foreign_vat" />
+                    <t t-if="doc.partner_shipping_id == doc.partner_invoice_id                              and doc.partner_invoice_id != doc.partner_id                              or doc.partner_shipping_id != doc.partner_invoice_id">
+                        <t t-set="information_block">
+                            <strong>
+                                <t t-if="doc.partner_shipping_id == doc.partner_invoice_id">
+                                    <span t-translation="off">Billing and Shipping Address <span dir="rtl" lang="ar">عنوان الفوترة والشحن</span>
+                                    </span>
+                                </t>
+                                <t t-else="">
+                                    <span t-translation="off">Billing Address <span dir="rtl" lang="ar">عنوان الفوترة</span>
+                                    </span>
+                                </t>
+                            </strong>
+                            <div t-field="doc.partner_invoice_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}" />
+                            <t t-if="doc.partner_shipping_id != doc.partner_invoice_id">
+                                <strong class="d-block mt-2">
+                                    <span t-translation="off">Shipping Address <span dir="rtl" lang="ar">عنوان الشحن</span>
+                                    </span>
+                                </strong>
+                                <div t-field="doc.partner_shipping_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}" />
+                            </t>
+                        </t>
+                    </t>
+                    <div class="page" dir="ltr" data-quotation-sheet="1">
+                        <style>
+                [data-quotation-sheet] {
+                    color: #242424;
+                    font-family: Cairo, "DejaVu Sans", Arial, sans-serif;
+                    font-size: 9pt;
+                    line-height: 1.35;
+                }
+                [data-quotation-sheet] [lang="ar"] { unicode-bidi: embed; }
+                [data-quotation-sheet] p,
+                [data-quotation-sheet] address { margin-bottom: 3px; }
+                [data-quotation-sheet] .party-register-pair {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: collapse;
+                    margin: 0 0 8px;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td {
+                    width: 50%;
+                    vertical-align: top;
+                    padding: 0 4px 0 0;
+                    border: 0;
+                }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td + td { padding: 0 0 0 4px; }
+                [data-quotation-sheet] .party-register {
+                    border: 1px solid #242424;
+                    font-size: 7.5pt;
+                    line-height: 1.2;
+                }
+                [data-quotation-sheet] .party-register-heading {
+                    color: #132664;
+                    border-bottom: 1px solid #242424;
+                    padding: 3px 5px;
+                    font-weight: bold;
+                }
+                [data-quotation-sheet] .party-register-heading [lang="ar"] { float: right; }
+                [data-quotation-sheet] .party-register table {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: separate;
+                    border-spacing: 3px 0;
+                    margin: 0 0 3px;
+                }
+                [data-quotation-sheet] .party-register th,
+                [data-quotation-sheet] .party-register td {
+                    border: 0;
+                    padding: 2px 0;
+                    vertical-align: top;
+                    overflow-wrap: break-word;
+                    word-wrap: break-word;
+                }
+                [data-quotation-sheet] .party-register th { font-weight: normal; text-align: left; }
+                [data-quotation-sheet] .party-register td:last-child { text-align: right; }
+                [data-quotation-sheet] .party-register td.party-register-value {
+                    text-align: center;
+                    border-bottom: 1px dotted #999;
+                }
+                [data-quotation-sheet] .quote-panel {
+                    border: 1px solid #bcbcbc;
+                    border-radius: 4px;
+                    padding: 5px 7px;
+                    overflow-wrap: break-word;
+                    word-wrap: break-word;
+                }
+                [data-quotation-sheet] .quote-panel-label {
+                    font-weight: bold;
+                    border-bottom: 1px solid #d1d1d1;
+                    padding-bottom: 3px;
+                    margin-bottom: 4px;
+                }
+                [data-quotation-sheet] .quote-panel-label [lang="ar"] { float: right; }
+                [data-quotation-sheet] #informations {
+                    margin: 0 0 8px !important;
+                    padding: 0;
+                    display: block;
+                    font-size: 8.5pt;
+                }
+                [data-quotation-sheet] #informations &gt; .col {
+                    display: inline-block;
+                    vertical-align: top;
+                    width: 33%;
+                    padding: 2px 5px;
+                }
+                [data-quotation-sheet] #quote_items {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: collapse;
+                    margin: 0 0 8px;
+                }
+                [data-quotation-sheet] .quote-items-label { text-align: center; }
+                [data-quotation-sheet] .quote-items-label [lang="ar"] { float: none; margin-left: 6px; }
+                [data-quotation-sheet] #quote_items th,
+                [data-quotation-sheet] #quote_items td {
+                    border: 1px solid #bcbcbc !important;
+                    background: transparent !important;
+                    color: #000 !important;
+                    padding: 3px;
+                    font-size: 8pt;
+                    vertical-align: middle;
+                    text-align: center !important;
+                    word-wrap: break-word;
+                }
+                [data-quotation-sheet] #quote_items th {
+                    font-weight: bold;
+                    line-height: 1.25;
+                    white-space: normal;
+                }
+                [data-quotation-sheet] #quote_items tr { page-break-inside: avoid; }
+                [data-quotation-sheet] #quote_items .quote-grid-fill td { padding: 0; }
+                [data-quotation-sheet] #total {
+                    display: block;
+                    margin: 0 0 8px !important;
+                    padding: 0;
+                }
+                [data-quotation-sheet] .quote-summary-panel {
+                    display: inline-block;
+                    width: 48.5%;
+                    padding: 0;
+                    vertical-align: top;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .quote-summary-panel + .quote-summary-panel { margin-left: 2%; }
+                [data-quotation-sheet] #total .o_total_table { margin: 0; width: 100%; }
+                [data-quotation-sheet] #total .o_total_table td { padding: 3px 5px; border: 1px solid #bcbcbc; }
+                [data-quotation-sheet] #total .o_total_table .o_total td { background: #ededed; font-weight: bold; }
+                [data-quotation-sheet] .quote-terms { margin-bottom: 8px; }
+                [data-quotation-sheet] .quote-signoff {
+                    display: table;
+                    table-layout: fixed;
+                    width: 100%;
+                    margin-top: 3mm;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .quote-signoff-field {
+                    display: table-cell;
+                    width: 50%;
+                    vertical-align: top;
+                }
+                [data-quotation-sheet] .quote-signoff-field + .quote-signoff-field { padding-left: 5mm; }
+                [data-quotation-sheet] .quote-signoff-line {
+                    width: 85%;
+                    height: 12mm;
+                    border-bottom: 1px solid #777;
+                }
+                [data-quotation-sheet] .print-letterhead {
+                    width: 100%;
+                    table-layout: fixed;
+                    border-collapse: collapse;
+                    border-bottom: 1px solid #777;
+                    margin: 0 0 4px;
+                    page-break-inside: avoid;
+                }
+                [data-quotation-sheet] .print-letterhead,
+                [data-quotation-sheet] .print-letterhead td { background: transparent !important; }
+                [data-quotation-sheet] .print-letterhead td { border: 0 !important; padding: 0 3px 3px; vertical-align: middle; }
+                [data-quotation-sheet] .print-letterhead-contact { width: 38%; font-size: 7.5pt; word-wrap: break-word; }
+                [data-quotation-sheet] .print-letterhead-contact[dir="rtl"] { text-align: right; }
+                [data-quotation-sheet] .print-letterhead-logo { width: 24%; text-align: center; }
+                [data-quotation-sheet] .print-letterhead-logo img { max-width: 100%; max-height: 14mm; }
+                [data-quotation-sheet] .print-document-title { text-align: center; color: #242424; font-size: 15pt; font-weight: bold; margin: 3px 0 5px; }
+                [data-quotation-sheet] .print-document-title [lang="ar"] { margin-left: 6px; }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td,
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td + td { padding: 0; }
+                [data-quotation-sheet] .party-register-pair &gt; tbody &gt; tr &gt; td + td .party-register { border-left: 0; }
+                [data-quotation-sheet] .print-info-panel { border-radius: 0 !important; }
+            </style>
+                        <div class="oe_structure" />
+                        <t t-set="is_proforma" t-value="env.context.get('proforma', False) or is_pro_forma or False" />
+                        <t t-set="layout_document_title">
+                            <span dir="ltr">
+                                <span t-if="is_proforma">
+                                    <span t-translation="off">PRO FORMA INVOICE / <span dir="rtl" lang="ar">فاتورة أولية</span>
+                                    </span>
+                                </span>
+                                <span t-elif="doc.state in ['draft','sent']">
+                                    <span t-translation="off">QUOTATION / <span dir="rtl" lang="ar">عرض سعر</span>
+                                    </span>
+                                </span>
+                                <span t-else="">
+                                    <span t-translation="off">SALES ORDER / <span dir="rtl" lang="ar">أمر بيع</span>
+                                    </span>
+                                </span>
+                            </span>
+                        </t>
+                        <table class="print-letterhead o_ignore_layout_styling">
+                            <tbody>
+                                <tr>
+                                    <td class="print-letterhead-contact">
+                                        <strong t-field="quotation_company.name" />
+                                        <div t-if="quotation_company.city or quotation_company.country_id">
+                                            <span t-field="quotation_company.city" />
+                                            <t t-if="quotation_company.city and quotation_company.country_id">, </t>
+                                            <span t-field="quotation_company.country_id.name" />
+                                        </div>
+                                    </td>
+                                    <td class="print-letterhead-logo">
+                                        <img t-if="quotation_company.logo" t-att-src="image_data_uri(quotation_company.logo)" alt="Company logo" />
+                                    </td>
+                                    <td class="print-letterhead-contact" dir="rtl" lang="ar">
+                                        <strong t-if="'name_lang2' in quotation_company.partner_id and quotation_company.partner_id.name_lang2" t-out="quotation_company.partner_id.name_lang2" />
+                                        <div t-if="quotation_company.phone">
+                                            <span t-translation="off">الهاتف</span>
+                                            <bdi dir="ltr" t-field="quotation_company.phone" />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="print-document-title" t-out="layout_document_title" />
+                        <table class="party-register-pair o_ignore_layout_styling">
+                            <tbody>
+                                <tr>
+                                    <td t-foreach="[(quotation_company.partner_id, 'Seller Information', 'معلومات البائع', forced_vat or quotation_company.vat, 'Other Seller ID'), (doc.partner_id, 'Buyer Information', 'معلومات المشتري', doc.partner_id.vat, 'Other Buyer ID')]" t-as="party_details">
+                                        <t t-set="party" t-value="party_details[0]" />
+                                        <div class="party-register">
+                                            <div class="party-register-heading">
+                                                <span t-out="party_details[1]" />
+                                                <span dir="rtl" lang="ar" t-out="party_details[2]" />
+                                            </div>
+                                            <table>
+                                                <colgroup>
+                                                    <col style="width: 24%;" />
+                                                    <col style="width: 53%;" />
+                                                    <col style="width: 23%;" />
+                                                </colgroup>
+                                                <tbody>
+                                                    <tr>
+                                                        <th t-translation="off" scope="row">Name</th>
+                                                        <td class="party-register-value">
+                                                            <span t-field="party.name" />
+                                                            <div t-if="'name_lang2' in party and party.name_lang2 and party.name_lang2 != party.name" dir="rtl" lang="ar" t-out="party.name_lang2" />
+                                                        </td>
+                                                        <td t-translation="off" dir="rtl" lang="ar">الاسم</td>
+                                                    </tr>
+                                                    <tr t-foreach="[                                             ('Building No.', 'رقم المبنى', party.l10n_sa_edi_building_number if 'l10n_sa_edi_building_number' in party else ''),                                             ('Street Name', 'اسم الشارع', party.street),                                             ('District', 'الحي', party.street2),                                             ('City', 'المدينة', party.city),                                             ('Country', 'الدولة', party.country_id.name),                                             ('Postal Code', 'الرمز البريدي', party.zip),                                             ('VAT Number', 'الرقم الضريبي', party_details[3]),                                             (party_details[4], 'معرّف آخر', (party.l10n_sa_additional_identification_number if 'l10n_sa_additional_identification_number' in party else False) or party.company_registry)                                         ]" t-as="detail">
+                                                        <th t-out="detail[0]" scope="row" />
+                                                        <td class="party-register-value" t-out="detail[2] or ''" />
+                                                        <td dir="rtl" lang="ar" t-out="detail[1]" />
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div t-if="party_details_index == 1 and information_block" class="quote-panel mt-1" t-out="information_block" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="quote-panel print-info-panel mb-2">
+                            <div class="quote-panel-label">
+                                <t t-if="is_proforma" t-translation="off">Pro Forma Information <span dir="rtl" lang="ar">بيانات الفاتورة الأولية</span>
+                                </t>
+                                <t t-elif="doc.state in ['draft', 'sent']" t-translation="off">Quotation Information <span dir="rtl" lang="ar">بيانات عرض السعر</span>
+                                </t>
+                                <t t-else="" t-translation="off">Order Information <span dir="rtl" lang="ar">بيانات أمر البيع</span>
+                                </t>
+                            </div>
+                            <div class="row mb-4" id="informations">
+                                <div class="col" name="informations_number">
+                                    <strong>
+                                        <span t-translation="off">Document No. <span dir="rtl" lang="ar">رقم المستند</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.name" />
+                                </div>
+                                <div t-if="doc.client_order_ref" class="col" name="informations_reference">
+                                    <strong>
+                                        <span t-translation="off">Customer Ref. <span dir="rtl" lang="ar">مرجع العميل</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.client_order_ref">SO0000</div>
+                                </div>
+                                <div t-if="doc.date_order" class="col" name="informations_date">
+                                    <strong t-if="is_proforma">
+                                        <span t-translation="off">Issued Date <span dir="rtl" lang="ar">تاريخ الإصدار</span>
+                                        </span>
+                                    </strong>
+                                    <strong t-elif="doc.state in ['draft', 'sent']">
+                                        <span t-translation="off">Quotation Date <span dir="rtl" lang="ar">تاريخ العرض</span>
+                                        </span>
+                                    </strong>
+                                    <strong t-else="">
+                                        <span t-translation="off">Order Date <span dir="rtl" lang="ar">تاريخ الطلب</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.date_order" t-options="{&quot;widget&quot;: &quot;date&quot;}">2023-12-31</div>
+                                </div>
+                                <div t-if="doc.validity_date and doc.state in ['draft', 'sent']" class="col" name="expiration_date">
+                                    <strong>
+                                        <span t-translation="off">Valid Until <span dir="rtl" lang="ar">صالح حتى</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.validity_date">2023-12-31</div>
+                                </div>
+                                <div t-if="doc.user_id.name" class="col">
+                                    <strong>
+                                        <span t-translation="off">Salesperson <span dir="rtl" lang="ar">مندوب المبيعات</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.user_id">Mitchell Admin</div>
+                                </div>
+                                <div class="col" name="informations_currency">
+                                    <strong>
+                                        <span t-translation="off">Currency <span dir="rtl" lang="ar">العملة</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.currency_id.name" />
+                                </div>
+                                <div t-if="doc.payment_term_id" class="col" name="informations_payment_terms">
+                                    <strong>
+                                        <span t-translation="off">Payment Terms <span dir="rtl" lang="ar">شروط الدفع</span>
+                                        </span>
+                                    </strong>
+                                    <div t-field="doc.payment_term_id" />
+                                </div>
+                            </div>
+                        </div>
+                        <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()" />
+                        <t t-set="display_discount" t-value="any(l.discount &gt; 0 for l in lines_to_report)" />
+                        <div class="oe_structure" />
+                        <div class="quote-panel-label quote-items-label">
+                            <span t-translation="off">Item Details <span dir="rtl" lang="ar">تفاصيل الأصناف</span>
+                            </span>
+                        </div>
+                        <t t-set="fill_item_grid" t-value="report_type == 'pdf' and 0 &lt; len(lines_to_report) &lt;= 6 and all(not l.display_type and l.product_type != 'combo' and not l.product_packaging_id and not l.is_downpayment and len(l.name or '') &lt;= 70 and '\n' not in (l.name or '') for l in lines_to_report)" />
+                        <t t-set="has_quotation_terms" t-value="not is_html_empty(doc.note) or not is_html_empty(doc.payment_term_id.note) or (doc.fiscal_position_id and not is_html_empty(doc.fiscal_position_id.sudo().note))" />
+                        <t t-set="extend_item_grid" t-value="fill_item_grid and not is_proforma and doc.state in ['draft', 'sent'] and len(lines_to_report) &lt;= 3 and not information_block and not has_quotation_terms and not (doc.signature and doc.env.context.get('sale_include_signature')) and not ('sale_order_option_ids' in doc and doc.sale_order_option_ids)" />
+                        <t t-set="grid_fill_height" t-value="89 - 6 * len(lines_to_report) + (10 * (5 - len(lines_to_report)) if extend_item_grid else 0)" />
+                        <table class="o_has_total_table table o_main_table table-borderless" id="quote_items">
+                            <colgroup>
+                                <col style="width: 26%;" />
+                                <col style="width: 7%;" />
+                                <col style="width: 7%;" />
+                                <col style="width: 11%;" />
+                                <col style="width: 7%;" />
+                                <col style="width: 11%;" />
+                                <col style="width: 7%;" />
+                                <col style="width: 11%;" />
+                                <col style="width: 13%;" />
+                            </colgroup>
+                            <thead style="display: table-header-group">
+                                <tr>
+                                    <th name="th_description" class="text-start">
+                                        <span t-translation="off">Description<br />
+                                            <span dir="rtl" lang="ar">الوصف</span>
+                                        </span>
+                                    </th>
+                                    <th name="th_quantity" class="text-end text-nowrap">
+                                        <span t-translation="off">Qty<br />
+                                            <span dir="rtl" lang="ar">الكمية</span>
+                                        </span>
+                                    </th>
+                                    <th name="th_uom">
+                                        <span t-translation="off">UOM<br />
+                                            <span dir="rtl" lang="ar">الوحدة</span>
+                                        </span>
+                                    </th>
+                                    <th name="th_priceunit" class="text-end text-nowrap">
+                                        <span t-translation="off">Unit Price<br />
+                                            <span dir="rtl" lang="ar">سعر الوحدة</span>
+                                        </span>
+                                    </th>
+                                    <th name="th_discount" class="text-end">
+                                        <span>
+                                            <span t-translation="off">Disc.%<br />
+                                                <span dir="rtl" lang="ar">الخصم</span>
+                                            </span>
+                                        </span>
+                                    </th>
+                                    <th name="th_subtotal" class="text-end">
+                                        <span>
+                                            <span t-translation="off">Subtotal<br />
+                                                <span dir="rtl" lang="ar">غير شامل الضريبة</span>
+                                            </span>
+                                        </span>
+                                    </th>
+                                    <th name="th_taxes" class="text-end">
+                                        <span t-translation="off">VAT %<br />
+                                            <span dir="rtl" lang="ar">نسبة الضريبة</span>
+                                        </span>
+                                    </th>
+                                    <th name="th_vat_amount">
+                                        <span t-translation="off">VAT Amount<br />
+                                            <span dir="rtl" lang="ar">مبلغ الضريبة</span>
+                                        </span>
+                                    </th>
+                                    <th name="th_total">
+                                        <span t-translation="off">Total<br />
+                                            <span dir="rtl" lang="ar">الإجمالي</span>
+                                        </span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="sale_tbody">
+                                <t t-set="current_subtotal" t-value="0" />
+                                <t t-set="current_section" t-value="None" />
+                                <t t-foreach="lines_to_report" t-as="line">
+                                    <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal" />
+                                    <tr t-att-class="'fw-bold o_line_section' if (                                 line.display_type == 'line_section'                                 or line.product_type == 'combo'                             )                             else 'fst-italic o_line_note' if line.display_type == 'line_note'                             else ''">
+                                        <t t-if="not line.display_type and line.product_type != 'combo'">
+                                            <td name="td_name">
+                                                <span t-if="line.sc_adjustment_kind == 'discount'" t-translation="off"><span t-field="line.name"/> / <span dir="rtl" lang="ar">خصم إجمالي</span>
+                                                </span>
+                                                <span t-elif="line.sc_adjustment_kind == 'roundoff'" t-translation="off">Manual Round-off / <span dir="rtl" lang="ar">تعديل التقريب</span>
+                                                </span>
+                                                <span t-else="" t-field="line.name" />
+                                            </td>
+                                            <td name="td_quantity" class="o_td_quantity text-end">
+                                                <span t-field="line.product_uom_qty" class="text-nowrap">3</span>
+                                            </td>
+                                            <td name="td_uom">
+                                                <span t-field="line.product_uom">units</span>
+                                                <span t-if="line.product_packaging_id">
+                                        (<span t-field="line.product_packaging_qty" t-options="{&quot;widget&quot;: &quot;integer&quot;}" />
+                                                    <span t-field="line.product_packaging_id" />)
+                                    </span>
+                                            </td>
+                                            <td name="td_priceunit" class="text-end text-nowrap">
+                                                <span t-if="line.discount &lt; 0" t-out="(1 - line.discount / 100.0) * line.price_unit" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;decimal_precision&quot;: &quot;Product Price&quot;}" />
+                                                <span t-else="" t-field="line.price_unit" />
+                                            </td>
+                                            <td class="text-end" name="td_discount">
+                                                <t t-if="display_discount and line.discount &gt; 0">
+                                                    <span t-field="line.discount" />%</t>
+                                                <span t-else="">—</span>
+                                            </td>
+                                            <td name="td_subtotal" class="text-end o_price_total">
+                                                <t t-if="not line.is_downpayment">
+                                                    <span t-field="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}" />
+                                                </t>
+                                            </td>
+                                            <t t-set="taxes" t-value="', '.join([('%g%%' % tax.amount) if tax.amount_type in ('percent', 'division') else (tax.invoice_label or tax.name) for tax in line.tax_id.flatten_taxes_hierarchy()])" />
+                                            <td name="td_taxes" class="text-end">
+                                                <span t-out="taxes or '—'">15%</span>
+                                            </td>
+                                            <td name="td_vat_amount" class="text-end">
+                                                <t t-if="not line.is_downpayment">
+                                                    <span t-field="line.price_tax" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}" />
+                                                </t>
+                                            </td>
+                                            <td name="td_total" class="text-end o_price_total">
+                                                <t t-if="not line.is_downpayment">
+                                                    <span t-field="line.price_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}" />
+                                                </t>
+                                            </td>
+                                        </t>
+                                        <t t-elif="line.display_type == 'line_section' or line.product_type == 'combo'">
+                                            <td name="td_section_line" colspan="99">
+                                                <span t-field="line.name">A section title</span>
+                                            </td>
+                                            <t t-set="current_section" t-value="line" />
+                                            <t t-set="current_subtotal" t-value="0" />
+                                        </t>
+                                        <t t-elif="line.display_type == 'line_note'">
+                                            <td name="td_note_line" colspan="99">
+                                                <span t-field="line.name">A note, whose content usually applies to the section or product above.</span>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <t t-if="current_section and (                                 line_last                                 or lines_to_report[line_index+1].display_type == 'line_section'                                 or lines_to_report[line_index+1].product_type == 'combo'                                 or (                                     line.combo_item_id                                     and not lines_to_report[line_index+1].combo_item_id                                 )                             ) and not line.is_downpayment">
+                                        <t t-set="current_section" t-value="None" />
+                                        <tr class="is-subtotal text-end">
+                                            <td name="td_section_subtotal" colspan="99">
+                                                <strong class="mr16">
+                                                    <span t-translation="off">Subtotal <span dir="rtl" lang="ar">المجموع الفرعي</span>
+                                                    </span>
+                                                </strong>
+                                                <span t-out="current_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}">31.05</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr t-if="fill_item_grid" class="quote-grid-fill" aria-hidden="true" t-att-style="'height: %smm' % grid_fill_height">
+                                    <td />
+                                    <td />
+                                    <td />
+                                    <td />
+                                    <td />
+                                    <td />
+                                    <td />
+                                    <td />
+                                    <td />
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="clearfix" name="so_total_summary">
+                            <div id="total" class="row mt-n3" name="total">
+                                <div class="quote-summary-panel">
+                                    <div class="quote-panel">
+                                        <div class="quote-panel-label" t-translation="off">Notes <span dir="rtl" lang="ar">ملاحظات</span>
+                                        </div>
+                                        <div t-if="doc.payment_term_id">
+                                            <strong>
+                                                <span t-translation="off">Payment Terms <span dir="rtl" lang="ar">شروط الدفع</span>
+                                                </span>
+                                            </strong>
+                                            <span t-field="doc.payment_term_id" />
+                                        </div>
+                                        <t t-set="amount_in_words" t-value="doc.currency_id.with_context(lang='en_US').amount_to_text(doc.amount_total)" />
+                                        <div t-if="amount_in_words">
+                                            <strong>
+                                                <span t-translation="off">Amount in Words <span dir="rtl" lang="ar">المبلغ كتابة</span>
+                                                </span>
+                                            </strong>
+                                            <div t-out="amount_in_words" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="quote-summary-panel">
+                                    <div class="quote-panel">
+                                        <div class="quote-panel-label" t-translation="off">Totals <span dir="rtl" lang="ar">الإجماليات</span>
+                                        </div>
+                                        <table class="o_total_table table table-borderless">
+                                            <t t-call="sale.document_tax_totals">
+                                                <t t-set="tax_totals" t-value="doc.tax_totals" />
+                                                <t t-set="currency" t-value="doc.currency_id" />
+                                            </t>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="oe_structure" />
+                        <div t-if="not doc.signature or not doc.env.context.get('sale_include_signature')" class="oe_structure" />
+                        <div t-else="" class="mt-4 ml64 mr4" name="signature">
+                            <div class="offset-8">
+                                <strong>
+                                    <span t-translation="off">Customer Signature <span dir="rtl" lang="ar">توقيع العميل</span>
+                                    </span>
+                                </strong>
+                            </div>
+                            <div class="offset-8">
+                                <img t-att-src="image_data_uri(doc.signature)" style="max-height: 2cm; max-width: 45mm;" alt="Customer signature" />
+                            </div>
+                            <div class="offset-8 text-center">
+                                <span t-field="doc.signed_by">Oscar Morgan</span>
+                            </div>
+                        </div>
+                        <div class="quote-terms">
+                            <div t-if="has_quotation_terms" class="quote-panel-label">
+                                <span t-translation="off">Terms and Conditions <span dir="rtl" lang="ar">الشروط والأحكام</span>
+                                </span>
+                            </div>
+                            <span t-field="doc.note" t-attf-style="#{'text-align:justify;text-justify:inter-word;' if doc.company_id.terms_type != 'html' else ''}" name="order_note" />
+                            <p t-if="not is_html_empty(doc.payment_term_id.note)">
+                                <span t-field="doc.payment_term_id.note">The payment should also be transmitted with love</span>
+                            </p>
+                            <div class="oe_structure" />
+                            <p t-if="doc.fiscal_position_id and not is_html_empty(doc.fiscal_position_id.sudo().note)" id="fiscal_position_remark">
+                                <strong>
+                                    <span t-translation="off">Fiscal Position Remark <span dir="rtl" lang="ar">ملاحظة الوضع الضريبي</span>
+                                    </span>
+                                </strong>
+                                <span t-field="doc.fiscal_position_id.sudo().note">No further requirements for this payment</span>
+                            </p>
+                        </div>
+                        <div class="quote-signoff" t-if="not is_proforma and doc.state in ['draft', 'sent']">
+                            <div class="quote-signoff-field">
+                                <strong>
+                                    <span t-translation="off">Prepared By <span dir="rtl" lang="ar">أعده</span>
+                                    </span>
+                                </strong>
+                                <div t-if="doc.user_id" t-field="doc.user_id" />
+                            </div>
+                            <div class="quote-signoff-field">
+                                <strong>
+                                    <span t-translation="off">Authorized Signature <span dir="rtl" lang="ar">التوقيع المعتمد</span>
+                                    </span>
+                                </strong>
+                                <div class="quote-signoff-line" />
+                            </div>
+                        </div>
+                        <div class="oe_structure" />
+                    </div>
+                </div>
+                <div class="footer" dir="ltr" style="font-size: 8pt; color: #242424;">
+                    <div style="border-top: 1px solid #777; padding-top: 4px;">
+                        <div t-if="not is_html_empty(quotation_company.report_footer)" t-field="quotation_company.report_footer" />
+                        <div t-if="report_type == 'pdf'" style="text-align: right;">
+                            <span class="page" /> / <span class="topage" />
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
