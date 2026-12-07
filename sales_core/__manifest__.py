@@ -1,6 +1,6 @@
 {
     'name': 'Sales Core',
-    'version': '18.0.1.1.2',
+    'version': '18.0.1.1.3',
     'summary': 'Document discounts, manual round-off and item invoice price history',
     'category': 'Sales/Sales',
     'license': 'LGPL-3',

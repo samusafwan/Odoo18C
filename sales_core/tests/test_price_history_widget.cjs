@@ -6,6 +6,14 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
+test("the saved history action opens as a popup when called directly", () => {
+    const xml = fs.readFileSync(path.join(__dirname, "../views/history.xml"), "utf8");
+    const record = xml.match(/<record\b[^>]*id="action_price_history"[^>]*>([\s\S]*?)<\/record>/);
+    assert.ok(record, "The history action must be declared");
+    assert.match(record[1], /<field\s+name="target"\s*>\s*new\s*<\/field>/,
+        "The saved action must request a dialog, including menu/legacy action entry points");
+});
+
 function fixture(displayType = false) {
     const calls = [];
     const actions = [];

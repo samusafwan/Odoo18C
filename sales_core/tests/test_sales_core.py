@@ -147,6 +147,11 @@ class TestSalesCore(AccountTestInvoicingCommon):
         unsaved = self.env['sale.order.line'].new({'product_id': self.product.id})
         self.assertIn(('product_id', '=', self.product.id), unsaved.action_sc_price_history()['domain'])
 
+    def test_saved_history_action_opens_in_popup(self):
+        # The menu and integrations may execute the stored action directly.
+        action = self.env['ir.actions.actions']._for_xml_id('sales_core.action_price_history')
+        self.assertEqual(action['target'], 'new')
+
     def test_history_rejects_invalid_products(self):
         for product_id in (False, True, 0, -1, '1', 1.5):
             with self.assertRaises(UserError):

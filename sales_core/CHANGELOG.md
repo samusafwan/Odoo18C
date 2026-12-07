@@ -1,5 +1,12 @@
 # Changes
 
+## 18.0.1.1.3
+
+- Set the stored Item Invoice Price History action to open in a popup too. Previously only the item widget and Python helpers enforced a popup, so direct/menu/older entry points could replace the invoice screen.
+- Add a regression check for the stored action alongside the unsaved-line checks. It fails on 18.0.1.1.2 and passes with this fix.
+
+Upgrade Sales Core on the database to update the stored action. Restarting Odoo or refreshing the browser alone cannot apply this action change.
+
 ## 18.0.1.1.2
 
 - Price History reads the selected product from the current row, without requiring a saved line or document.

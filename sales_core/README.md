@@ -31,7 +31,9 @@ Price History opens a read-only list dialog using the currently selected product
 
 Save the quotation, order or invoice before using the header Discount or Manual Round-off button. Apply again to replace the adjustment of that type; enter zero to remove it. Discounts and round-off are separate, so replacing a discount preserves the round-off, and vice versa.
 
-For the 18.0.1.1.2 update, replace the addon directory, restart Odoo, **upgrade Sales Core**, then press Ctrl+F5 to load the new widget/assets. Restarting or refreshing alone does not update the stored views. The widget appears as a Price History column; enable it from the item table's optional-columns menu if you previously hid it.
+For the 18.0.1.1.3 update, replace the addon directory, restart Odoo, **upgrade Sales Core**, then press Ctrl+F5 to load the new widget/assets. Restarting or refreshing alone does not update the stored views/actions. The widget appears as a Price History column; enable it from the item table's optional-columns menu if you previously hid it.
+
+The stored Item Invoice Price History action also has its target set to a popup. This covers menu/direct-action entry points as well as the item button. After upgrading, close any history page opened before the upgrade and reopen history from the invoice's item row.
 
 The history dialog is read-only and does not open journal-item forms or navigate through customer/product links. Close the dialog to resume editing the same unsaved document.
 
@@ -68,4 +70,4 @@ The isolated widget-logic checks can run without Odoo:
 node --test sales_core/tests/test_price_history_widget.cjs
 ```
 
-For version 18.0.1.1.2, all six isolated widget tests passed locally. Python/XML parsing, JavaScript syntax, manifest/asset references and package contents are also checked locally. No Odoo server or PostgreSQL runtime is available in the authoring workspace, so the Odoo integration and browser tests have not been executed here. Before production, verify module installation, access with an actual Sales user and an Invoice user, multi-company isolation, posted journal balancing, partial invoicing behavior, printed documents and your Saudi e-invoicing integration.
+For version 18.0.1.1.3, all seven local history checks passed (six widget checks plus the stored-action popup regression). Python/XML parsing, JavaScript syntax, manifest/asset references and package contents are also checked locally. No Odoo server or PostgreSQL runtime is available in the authoring workspace, so the Odoo integration and browser tests have not been executed here. Before production, verify module installation, access with an actual Sales user and an Invoice user, multi-company isolation, posted journal balancing, partial invoicing behavior, printed documents and your Saudi e-invoicing integration.
