@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_adjustment_form" model="ir.ui.view">
+        <field name="name">sales.core.adjustment.form</field>
+        <field name="model">sales.core.adjustment</field>
+        <field name="arch" type="xml">
+            <form string="Sales Core Adjustment">
+                <group>
+                    <field name="sale_order_id" invisible="1"/>
+                    <field name="move_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="kind" invisible="1"/>
+                    <field name="discount_type" invisible="kind != 'discount'"/>
+                    <field name="percentage" invisible="kind != 'discount' or discount_type != 'percent'"/>
+                    <field name="amount" invisible="kind == 'discount' and discount_type == 'percent'"/>
+                    <field name="direction" invisible="kind != 'roundoff'"/>
+                </group>
+                <p invisible="kind != 'discount'">Fixed Amount is the reduction INCLUDING tax. Applying again replaces the previous Sales Core discount. Reapply after changing items, prices, taxes or quantities.</p>
+                <p invisible="kind != 'roundoff'">Enter 0.25 and select Deduct to change 63.25 to 63.00. VAT stays unchanged. Enter zero to remove the adjustment.</p>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
