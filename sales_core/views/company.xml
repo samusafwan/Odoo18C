@@ -7,6 +7,7 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Sales Core" name="sales_core" groups="account.group_account_manager">
                     <group>
+                        <field name="sc_auto_last_price"/>
                         <field name="sc_rounding_account_id" domain="[('company_ids', 'in', [id]), ('deprecated', '=', False), ('account_type', 'in', ['income', 'income_other', 'expense', 'expense_direct_cost'])]"/>
                     </group>
                     <p>Manual round-off is a tax-free accounting adjustment. Discounts use the Global Discount service product's income account, or its category income account.</p>

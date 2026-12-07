@@ -4,6 +4,7 @@ Installable addon for quotations, sales orders and customer invoices.
 
 ## Features
 
+- **Auto Last Invoice Price** option on quotations, sales orders and draft customer invoices. Prefer the selected customer's latest posted item invoice price; otherwise use the latest eligible company invoice price. Copy **unit price only**, leaving discount handling unchanged.
 - Header **Discount** button: Global Discount (%) or Fixed Amount.
 - Fixed Amount means a reduction of the **tax-inclusive item total**. Example: items 100 + VAT 15 = 115; fixed discount 11.50 gives 103.50.
 - Global percentage applies after existing item discounts. It uses separate adjustment lines for each tax set, preserving those taxes. A percentage entered here is a percentage of the eligible item value, not a new percentage written over existing item discounts.
@@ -27,11 +28,25 @@ Installable addon for quotations, sales orders and customer invoices.
 
 ## Usage
 
+### Automatic last-price filling
+
+Enable **Auto Last Invoice Price** on the document before selecting items. To enable it by default on new documents, go to Settings > Users & Companies > Companies > your company > Sales Core and enable **Auto Last Invoice Price by Default**.
+
+For example, if this customer previously bought WD40 at 15 SR, a new WD40 line uses 15 SR even if another customer's newer invoice price is 19 SR. If this customer has no WD40 invoice, the latest eligible item invoice price is used instead. If there is no history, Odoo's normal price stays in place. A zero-price sale is valid history.
+
+Only the source invoice's **Unit Price** is copied. Its line discount is not copied or deducted from that price, and global discounts are not allocated into item prices. Standard destination discounts remain under Odoo's normal handling.
+
+The lookup uses the exact product variant and the same company, and groups child contacts under their commercial customer. It selects posted customer invoices up to the document date, ordered by invoice date and then latest line ID. Credit notes, drafts, cancelled invoices, adjustments, downpayments and nonpositive quantities are excluded. Units and currencies are converted to the destination document at its date, and price-included taxes are normalized where needed. Currency rates must be configured in Odoo. Normal access rules apply, so only invoice history visible to the current user can supply a price.
+
+Manual sales price edits remain protected by Odoo's normal price handling. An invoice created from a sales order keeps the agreed order-line prices. Select the customer and enable the option before adding items. Changing the checkbox/customer/date does not reprice an existing document in bulk; add a new item line for a fresh lookup. The company setting defaults off and does not turn the option on for existing documents.
+
+### Price history and adjustments
+
 Price History opens a read-only list dialog using the currently selected product, including on unsaved lines/documents. It does not save the document or leave its editing screen. Select an existing product first.
 
 Save the quotation, order or invoice before using the header Discount or Manual Round-off button. Apply again to replace the adjustment of that type; enter zero to remove it. Discounts and round-off are separate, so replacing a discount preserves the round-off, and vice versa.
 
-For the 18.0.1.1.3 update, replace the addon directory, restart Odoo, **upgrade Sales Core**, then press Ctrl+F5 to load the new widget/assets. Restarting or refreshing alone does not update the stored views/actions. The widget appears as a Price History column; enable it from the item table's optional-columns menu if you previously hid it.
+For the 18.0.1.2.0 update, replace the addon directory, restart Odoo, **upgrade Sales Core**, then press Ctrl+F5 to load the new widget/assets and document option. Restarting or refreshing alone does not update the stored fields/views/actions. The widget appears as a Price History column; enable it from the item table's optional-columns menu if you previously hid it.
 
 The stored Item Invoice Price History action also has its target set to a popup. This covers menu/direct-action entry points as well as the item button. After upgrading, close any history page opened before the upgrade and reopen history from the invoice's item row.
 
@@ -70,4 +85,10 @@ The isolated widget-logic checks can run without Odoo:
 node --test sales_core/tests/test_price_history_widget.cjs
 ```
 
-For version 18.0.1.1.3, all seven local history checks passed (six widget checks plus the stored-action popup regression). Python/XML parsing, JavaScript syntax, manifest/asset references and package contents are also checked locally. No Odoo server or PostgreSQL runtime is available in the authoring workspace, so the Odoo integration and browser tests have not been executed here. Before production, verify module installation, access with an actual Sales user and an Invoice user, multi-company isolation, posted journal balancing, partial invoicing behavior, printed documents and your Saudi e-invoicing integration.
+The customer-first selection policy can also be checked without Odoo:
+
+```sh
+python sales_core/tests/check_last_price_policy.py
+```
+
+For version 18.0.1.2.0, all fourteen local checks passed (seven invoice-selection policy tests and seven history/widget checks). Python/XML parsing, JavaScript syntax, manifest/asset references and package contents are also checked locally. No Odoo server or PostgreSQL runtime is available in the authoring workspace, so the Odoo integration and browser tests have not been executed here. The included Odoo tests cover customer-first/fallback pricing, contacts, free items, source exclusions, unit/currency/tax conversions, manual edits and order-to-invoice price preservation. Before production, verify module installation, automatic pricing in an actual quotation/order/invoice, access with Sales and Invoice users, multi-company isolation, posted journal balancing, partial invoicing behavior, printed documents and your Saudi e-invoicing integration.

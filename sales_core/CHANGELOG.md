@@ -1,5 +1,15 @@
 # Changes
 
+## 18.0.1.2.0
+
+- Add optional Auto Last Invoice Price on quotations, orders and draft customer invoices, with a company default.
+- Prefer the same item's latest posted invoice for the customer's commercial account; otherwise use the latest visible posted invoice for the item in the same company.
+- Copy unit price only. Do not copy the old invoice discount or allocate global discounts into the unit price.
+- Use history as of the document date. Ignore drafts, credit notes, adjustment/downpayment lines, nonpositive quantities and incompatible units.
+- Convert units/currencies and normalize price-included taxes when needed. Keep normal prices when no eligible history exists.
+- Preserve manually entered sales prices and prices transferred from sales orders to invoices.
+- Add seven runtime-independent policy tests and Odoo integration tests for pricing and conversions.
+
 ## 18.0.1.1.3
 
 - Set the stored Item Invoice Price History action to open in a popup too. Previously only the item widget and Python helpers enforced a popup, so direct/menu/older entry points could replace the invoice screen.
