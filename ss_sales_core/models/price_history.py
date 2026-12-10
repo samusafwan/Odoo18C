@@ -16,7 +16,7 @@ class PriceHistory(models.AbstractModel):
             ('parent_state', '=', 'posted'), ('move_id.move_type', '=', 'out_invoice'),
             ('invoice_date', '!=', False), ('display_type', '=', 'product'),
             ('quantity', '>', 0), ('is_downpayment', '=', False),
-            ('sale_line_ids.is_downpayment', '!=', True),
+            ('sale_line_ids', 'not any', [('is_downpayment', '=', True)]),
             ('product_id.product_tmpl_id.ss_exclude_price_history', '=', False),
         ]
         # sale_management's global/fixed discount product is company-specific.

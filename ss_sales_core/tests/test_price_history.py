@@ -172,7 +172,7 @@ class TestPriceHistory(AccountTestInvoicingCommon):
     def test_forbidden_company(self):
         other = self.env['res.company'].create({'name': 'Not enabled'})
         with self.assertRaises(AccessError):
-            self.history.get_history(self.product.id, other.id)
+            self.history.with_context(allowed_company_ids=self.env.company.ids).get_history(self.product.id, other.id)
 
     def test_variant_isolation_and_zero_price(self):
         self.invoice(0)
