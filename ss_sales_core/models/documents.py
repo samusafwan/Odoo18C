@@ -91,8 +91,21 @@ class SaleOrderLine(models.Model):
         super(SaleOrderLine, normal)._compute_price_unit()
         for line in normal:
             line.ss_priced_product_id = line.product_id
-        for line in candidates:
-            if line.order_id.state not in ('draft', 'sent', 'sale') or line.qty_invoiced:
+        candidates._ss_apply_last_invoice_price()
+
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        result = super()._onchange_product_id()
+        # Odoo resets prices here after stored price computations have run.
+        # Apply history last for a product selection, including unsaved lines.
+        self._ss_apply_last_invoice_price()
+        return result
+
+    def _ss_apply_last_invoice_price(self):
+        for line in self:
+            if (not line.order_id.ss_auto_last_invoice_price or not line.product_id
+                    or line.display_type or line.is_downpayment or line.qty_invoiced
+                    or line.order_id.state not in ('draft', 'sent', 'sale')):
                 continue
             price = self.env['ss.sales.price.history']._last_price(
                 line.product_id, line.order_id.partner_id, line.company_id,
