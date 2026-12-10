@@ -23,15 +23,32 @@ Reference: official Odoo Community `18.0`, commit
 - Owl template XML parsing.
 - Node syntax checks for the Owl component and Hoot test.
 
+## Executed on the deployment server
+
+Runtime: Odoo 18 Community checkout HEAD
+`f956c9c89d50a7db7238de9fff1311a3bc9b2453`, using the server's Odoo virtual
+environment and a separate test database. No integration tests ran in `mmt`.
+
+- Fresh addon installation, including database-driven field/modifier/view validation.
+- Addon upgrade, including all inherited views.
+- All **18 Python integration tests passed: 0 failures, 0 errors**.
+  The final suite completed on 2026-12-10 at 14:13 UTC (17:13 Asia/Riyadh),
+  with 18 post-install tests in 225.30 seconds and 6,827 queries.
+- The unsaved-quotation regression also passed independently after ensuring history
+  is applied after Odoo's final product-selection price reset.
+
+Coverage includes customer-first history, fallback, no history, discounts,
+invoice date and line-ID ordering, manual overrides, unsaved sale and invoice
+forms, agreed sales-order invoice prices, company defaults and restrictions,
+exclusions, currency/UoM/tax conversions, zero prices, variant isolation, ACLs
+and record rules. Standalone invoices remain eligible when there is no linked
+sales-order line; only actual down-payment links are excluded.
+
 ## Included, not executed here
 
-- 18 Odoo Python integration tests in `tests/test_price_history.py`.
 - 1 Hoot browser test in `static/tests/price_history.test.js`.
-- Full installation/upgrade/uninstall, database-dependent field/modifier/ACL
-  validation and combined third-party view compatibility.
+- Uninstall execution and broader compatibility with unrelated third-party addons.
 
-The host repeatedly terminated the PostgreSQL initialization subprocess with
-signal 9, including with reduced memory settings. No working temporary database
-was created. Consequently there is **no claim of passing ORM or browser tests**.
-Odoo 18 has no standalone form-view RelaxNG schema; database-driven installation
-is still required for complete form/field validation. See README for test commands.
+Odoo 18 has no standalone form-view RelaxNG schema. The installation/upgrade
+above performed its full database-driven form/field validation. See README for
+commands to repeat the integration and browser tests.
