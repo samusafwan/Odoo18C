@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ss_sales_core.PriceHistoryField">
+        <button type="button" class="btn btn-link p-0 text-nowrap" t-on-click.stop="openHistory" title="Price History">
+            <i class="fa fa-history me-1"/>Price History
+        </button>
+    </t>
+    <t t-name="ss_sales_core.PriceHistoryDialog">
+        <Dialog title="title" size="'xl'">
+            <form class="d-flex gap-3 align-items-end mb-3 flex-wrap" t-on-submit.prevent="() => this.load(0)">
+                <label>Customer contains<input class="form-control" type="text" t-model="state.customer"/></label>
+                <label>From<input class="form-control" type="date" t-model="state.dateFrom"/></label>
+                <label>To<input class="form-control" type="date" t-model="state.dateTo"/></label>
+                <button class="btn btn-secondary" type="submit" t-att-disabled="state.loading">Filter</button>
+            </form>
+            <div t-if="state.error" class="alert alert-warning" role="alert" t-esc="state.error"/>
+            <div t-if="state.loading" role="status">Loading…</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped">
+                    <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Quantity</th><th>UoM</th><th>Currency</th><th>Unit Price</th><th>Discount %</th><th>Total incl. tax</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.rows" t-as="row" t-key="row.id">
+                            <td t-esc="row.invoice"/><td t-esc="row.date"/><td t-esc="row.customer"/>
+                            <td t-esc="row.quantity"/><td t-esc="row.uom"/><td t-esc="row.currency"/>
+                            <td t-esc="row.unit_price"/><td t-esc="row.discount"/><td t-esc="row.total"/>
+                        </tr>
+                        <tr t-if="!state.rows.length and !state.loading and !state.error"><td colspan="9">No eligible posted customer invoices found.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-secondary" t-att-disabled="!state.offset || state.loading" t-on-click="() => this.load(Math.max(0, state.offset - 80))">Previous</button>
+                <button type="button" class="btn btn-secondary" t-att-disabled="!state.hasMore || state.loading" t-on-click="() => this.load(state.offset + 80)">Next</button>
+            </div>
+            <t t-set-slot="footer"><button type="button" class="btn btn-primary" t-on-click="props.close">Close</button></t>
+        </Dialog>
+    </t>
+</templates>
